@@ -266,6 +266,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .acciones .btn{flex:1 1 200px;cursor:pointer}
 button.btn{font-family:Inter,sans-serif}
 .btn-w{background:#25d366;color:#05301a}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.acciones .btn-w{flex:1 1 100%}
 .estado{grid-column:1/-1;font-size:15px;color:var(--suave);min-height:1.4em}
 .estado.ok{color:light-dark(#0f7a3c,#6fdc9a)}
 .estado.mal{color:light-dark(#b3261e,#ff9b93)}
@@ -676,8 +678,7 @@ button.btn{font-family:Inter,sans-serif}
         <p class="aviso">Domifaster S.A.S. (NIT 901.620.688-5) usará estos datos solo para evaluar su postulación y contactarle sobre vacantes. Usted puede conocer, actualizar, corregir o pedir que borremos sus datos escribiendo a domifaster.27@gmail.com. Lea nuestra <a href="#datos">política de tratamiento de datos</a>.</p>
         <label class="autoriza"><input type="checkbox" id="m-auth" required><span>Autorizo a Domifaster S.A.S. a tratar mis datos personales para este fin, según la Ley 1581 de 2012.</span></label>
         <div class="acciones">
-          <button class="btn btn-p" type="submit">Enviar postulación</button>
-          <a class="btn btn-w" id="m-wa" href="https://wa.me/573001153309"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</a>
+          <button class="btn btn-w" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar postulación por WhatsApp</button><input type="text" name="sitio" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
         </div>
         <p class="estado" id="m-estado" role="status"></p>
       </div>
@@ -708,7 +709,7 @@ button.btn{font-family:Inter,sans-serif}
             <label><input type="radio" name="modo" id="c-modo-entregas" value="entregas">Pago por entrega efectiva</label>
             <label><input type="radio" name="modo" id="c-modo-flete" value="flete">Flete por ruta</label>
           </div></div>
-        <div class="campo bloque-turno bloque-horas"><label for="c-mens">Mensajeros al mismo tiempo</label><input id="c-mens" type="number" inputmode="numeric" min="1" max="60" value="2"></div>
+        <div class="campo bloque-turno bloque-horas"><label for="c-mens">Mensajeros al mismo tiempo</label><input id="c-mens" type="number" inputmode="numeric" min="1" max="60" value="1"></div>
         <div class="campo bloque-turno"><label for="c-turno">Duración del turno</label><select id="c-turno"><option value="8">Turno de 8 horas</option><option value="6">Turno de 6 horas</option><option value="10">Turno de 10 horas</option><option value="12">Turno de 12 horas</option></select></div>
         <div class="campo bloque-horas oculto"><label for="c-horas">Horas por día (mínimo 6)</label><input id="c-horas" type="number" inputmode="numeric" min="6" max="16" value="8"></div>
         <div class="campo bloque-flete oculto"><label for="c-rutas">Rutas por día</label><input id="c-rutas" type="number" inputmode="numeric" min="1" max="100" value="2"></div>
@@ -721,8 +722,7 @@ button.btn{font-family:Inter,sans-serif}
         <p class="aviso">Domifaster S.A.S. (NIT 901.620.688-5) usará estos datos solo para responder su cotización y contactarle sobre el servicio. Usted puede conocer, actualizar, corregir o pedir que borremos sus datos escribiendo a domifaster.27@gmail.com. Lea nuestra <a href="#datos">política de tratamiento de datos</a>.</p>
         <label class="autoriza"><input type="checkbox" id="c-auth" required><span>Autorizo a Domifaster S.A.S. a tratar mis datos personales para este fin, según la Ley 1581 de 2012.</span></label>
         <div class="acciones">
-          <button class="btn btn-p" type="submit">Enviar solicitud</button>
-          <a class="btn btn-w" id="c-wa" href="https://wa.me/573001153309"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</a>
+          <button class="btn btn-w" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar solicitud por WhatsApp</button><input type="text" name="sitio" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
         </div>
         <p class="estado" id="c-estado" role="status"></p>
       </div>
@@ -791,8 +791,8 @@ const pesos = n => '$' + Math.round(n).toLocaleString('es-CO');
 const num = (i, min, max) => { const v = parseInt($(i).value, 10); return isNaN(v) ? min : Math.min(max, Math.max(min, v)); };
 const hoy = () => { const d = new Date(); return d.toLocaleString('es-CO', {dateStyle: 'medium', timeStyle: 'short'}); };
 /* Base de datos propia (Supabase). Pegar aquí la URL del proyecto y la clave pública (publishable/anon). */
-const SUPABASE_URL = '';   // ej.: 'https://xxxxxxxx.supabase.co'
-const SUPABASE_CLAVE = ''; // clave pública: solo permite AGREGAR solicitudes, no leerlas
+const SUPABASE_URL = 'https://nqmkpbhcshyhdjfdogxb.supabase.co';
+const SUPABASE_CLAVE = 'sb_publishable_5xGTNNiALlDND77uIwBGvw_LA5QXEOD'; // clave pública: solo puede llamar a web_registrar (agregar una solicitud); no lee, cambia ni borra nada
 const conTiempo = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
 const li = (a, b) => { const e = document.createElement('li'); const s = document.createElement('span'); s.textContent = a; const x = document.createElement('b'); x.textContent = b; e.append(s, x); return e; };
 
@@ -804,7 +804,7 @@ function ajustar(el) {
   while (el.scrollWidth > el.clientWidth + 1 && t > 12) { t -= 1; el.style.fontSize = t + 'px'; }
 }
 addEventListener('resize', () => ['r-mes', 'r-a', 'r-b'].forEach(i => ajustar($(i))));
-let ultimo = null;
+let ultimo = null, waCotiza = WA;
 function calcular() {
   const modo = document.querySelector('input[name="modo"]:checked')?.value || 'turno';
   for (const m of ['turno', 'horas', 'entregas', 'flete']) document.querySelectorAll('.bloque-' + m).forEach(e => e.classList.add('oculto'));
@@ -855,7 +855,7 @@ function calcular() {
   ultimo = {modo, detalle: detalle + (exp ? `, ${exp} express al mes` : ''), mes: flete ? Math.round(exp * TARIFA.express) : Math.round(mes)};
   const valor = flete ? 'flete por pactar' : `desde ${pesos(mes)} al mes`;
   const txt = `Hola Domifaster, quiero una cotización.\nNegocio: ${$('c-negocio').value || '-'} (${$('c-tipo').value})\nZona: ${$('c-zona').value}. Horario fuerte: ${$('c-horario').value}\nServicio: ${nombres[modo]}, ${ultimo.detalle}\nValor aproximado en la página: ${valor}\nContacto: ${$('c-contacto').value || '-'}`;
-  $('c-wa').href = WA + encodeURIComponent(txt);
+  waCotiza = WA + encodeURIComponent(txt);
 }
 $('f-cotiza').addEventListener('input', calcular);
 $('f-cotiza').addEventListener('change', calcular);
@@ -867,7 +867,7 @@ const radio = n => document.querySelector(`input[name="${n}"]:checked`)?.value |
 function textoMensajero() {
   return `Hola Domifaster, quiero trabajar como mensajero.\nNombre: ${$('m-nombre').value}\nCelular: ${$('m-cel').value}\nVivo en: ${$('m-barrio').value}, ${$('m-municipio').value}\nMoto propia: ${radio('moto') || '-'}\nLicencia, SOAT y técnico-mecánica al día: ${radio('papeles') || '-'}\nDisponibilidad: ${dispo() || '-'}\nExperiencia: ${$('m-exp').value}`;
 }
-const actualizarWaM = () => { $('m-wa').href = WA + encodeURIComponent(textoMensajero()); };
+const actualizarWaM = () => {};
 $('f-mensajero').addEventListener('input', actualizarWaM);
 $('f-mensajero').addEventListener('change', actualizarWaM);
 actualizarWaM();
@@ -881,36 +881,42 @@ function revisar(form, estado, auth, faltan) {
   msg.className = 'estado'; msg.textContent = '';
   return true;
 }
-$('m-wa').addEventListener('click', e => { if (!revisar('f-mensajero', 'm-estado', 'm-auth', ['m-nombre', 'm-cel', 'm-barrio'])) e.preventDefault(); });
-$('c-wa').addEventListener('click', e => { if (!revisar('f-cotiza', 'c-estado', 'c-auth', ['c-negocio', 'c-contacto', 'c-cel'])) e.preventDefault(); });
 
-const COLUMNAS = {postulaciones: {nota: 'nota'}, cotizaciones: {estimadoMes: 'estimado_mes'}};
-async function guardar(col, datos, estado) {
-  const msg = $(estado);
-  if (!SUPABASE_URL || !SUPABASE_CLAVE) { msg.className = 'estado mal'; msg.textContent = 'Por ahora envíenos sus datos con el botón verde de WhatsApp.'; return false; }
-  msg.className = 'estado'; msg.textContent = 'Enviando…';
-  const fila = {};
-  for (const [k, v] of Object.entries(datos)) fila[(COLUMNAS[col] || {})[k] || k] = v;
+// Guarda la solicitud en la base de Domifaster (aunque luego no se envíe el WhatsApp) y después abre WhatsApp
+// con el mensaje ya escrito. Si la base no responde en 6 segundos, WhatsApp abre igual.
+async function guardar(tipo, datos) {
   try {
-    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/${col}`, {method: 'POST', signal: ctl.signal, headers: {apikey: SUPABASE_CLAVE, Authorization: `Bearer ${SUPABASE_CLAVE}`, 'Content-Type': 'application/json', Prefer: 'return=minimal'}, body: JSON.stringify(fila)});
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/web_registrar`, {method: 'POST', signal: ctl.signal,
+      headers: {apikey: SUPABASE_CLAVE, Authorization: `Bearer ${SUPABASE_CLAVE}`, 'Content-Type': 'application/json'},
+      body: JSON.stringify({p_tipo: tipo, p_datos: datos})});
     clearTimeout(t);
-    if (!r.ok) throw new Error(r.status);
-    return true;
-  } catch (err) { msg.className = 'estado mal'; msg.textContent = 'No se pudo enviar. Use el botón verde para enviarlo por WhatsApp.'; return false; }
+    return r.ok;
+  } catch (err) { return false; }
 }
-$('f-mensajero').addEventListener('submit', async e => {
+async function enviar(form, estado, tipo, datos, wa, gracias) {
+  const msg = $(estado), boton = form.querySelector('button[type=submit]');
+  boton.disabled = true; msg.className = 'estado'; msg.textContent = 'Guardando su solicitud…';
+  datos.sitio = form.querySelector('.trampa').value;
+  const ok = await guardar(tipo, datos);
+  msg.className = 'estado ok';
+  msg.textContent = ok ? gracias + ' Ahora se abre WhatsApp para que nos envíe el mensaje.' : 'Ahora se abre WhatsApp para que nos envíe su solicitud.';
+  boton.disabled = false;
+  if (ok) form.reset();
+  setTimeout(() => { location.href = wa; }, 700); // misma pestaña: el celular no lo bloquea y abre la app de WhatsApp
+}
+$('f-mensajero').addEventListener('submit', e => {
   e.preventDefault();
   if (!revisar('f-mensajero', 'm-estado', 'm-auth', ['m-nombre', 'm-cel', 'm-barrio'])) return;
-  const ok = await guardar('postulaciones', {nombre: $('m-nombre').value.trim(), celular: $('m-cel').value.trim(), barrio: $('m-barrio').value.trim(), municipio: $('m-municipio').value, moto: radio('moto'), papeles: radio('papeles'), disponibilidad: dispo(), experiencia: $('m-exp').value, nota: $('m-nota').value.trim(), autoriza: true}, 'm-estado');
-  if (ok) { e.target.reset(); actualizarWaM(); $('m-estado').className = 'estado ok'; $('m-estado').textContent = 'Recibimos su postulación. Domifaster le contactará al celular que dejó.'; cargarPanel(); }
+  const wa = WA + encodeURIComponent(textoMensajero());
+  enviar(e.target, 'm-estado', 'postulacion', {nombre: $('m-nombre').value.trim(), celular: $('m-cel').value.trim(), barrio: $('m-barrio').value.trim(), municipio: $('m-municipio').value, moto: radio('moto'), papeles: radio('papeles'), disponibilidad: dispo(), experiencia: $('m-exp').value, nota: $('m-nota').value.trim(), autoriza: true}, wa, 'Recibimos su postulación.');
 });
-$('f-cotiza').addEventListener('submit', async e => {
+$('f-cotiza').addEventListener('submit', e => {
   e.preventDefault();
   if (!revisar('f-cotiza', 'c-estado', 'c-auth', ['c-negocio', 'c-contacto', 'c-cel'])) return;
   calcular();
-  const ok = await guardar('cotizaciones', {negocio: $('c-negocio').value.trim(), tipo: $('c-tipo').value, zona: $('c-zona').value, horario: $('c-horario').value, modo: ultimo.modo, detalle: ultimo.detalle, estimadoMes: ultimo.mes, contacto: $('c-contacto').value.trim(), celular: $('c-cel').value.trim(), autoriza: true}, 'c-estado');
-  if (ok) { e.target.reset(); calcular(); $('c-estado').className = 'estado ok'; $('c-estado').textContent = 'Recibimos su solicitud. Domifaster le contactará para agendar el diagnóstico.'; cargarPanel(); }
+  const wa = waCotiza;
+  enviar(e.target, 'c-estado', 'cotizacion', {negocio: $('c-negocio').value.trim(), tipo: $('c-tipo').value, zona: $('c-zona').value, horario: $('c-horario').value, modo: ultimo.modo, detalle: ultimo.detalle, estimado_mes: ultimo.mes, contacto: $('c-contacto').value.trim(), celular: $('c-cel').value.trim(), autoriza: true}, wa, 'Recibimos su solicitud.');
 });
 
 const cargarPanel = () => {};
