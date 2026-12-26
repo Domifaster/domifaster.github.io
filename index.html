@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Domifaster | Mensajería y domicilios para empresas en Medellín</title>
-<meta name="description" content="Operador logístico de última milla con cobertura en Medellín, el área metropolitana y el Oriente Antioqueño. Mensajeros por turno, por hora, por entrega o por ruta, con contratación formal, ARL y un coordinador para su operación. Su crecimiento, nuestra logística.">
+<meta name="description" content="Operador logístico de última milla con cobertura en Medellín, el área metropolitana y el Oriente Antioqueño. Mensajeros por turno, por hora, por entrega o por ruta, con mensajeros vinculados, capacitados y con experiencia, y un coordinador para su operación. Su crecimiento, nuestra logística.">
 <meta name="theme-color" content="#022746">
 <link rel="canonical" href="https://domifaster.github.io/">
 <link rel="icon" type="image/png" href="icono.png">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Domifaster">
 <meta property="og:title" content="Domifaster | Su crecimiento, nuestra logística.">
-<meta property="og:description" content="Mensajería y domicilios para empresas en Medellín, el área metropolitana y el Oriente Antioqueño, con personal formal y un coordinador para su operación.">
+<meta property="og:description" content="Mensajería y domicilios para empresas en Medellín, el área metropolitana y el Oriente Antioqueño, con mensajeros vinculados, capacitados y con experiencia, y un coordinador para su operación.">
 <meta property="og:url" content="https://domifaster.github.io/">
 <meta property="og:image" content="https://domifaster.github.io/compartir.png">
 <meta property="og:image:width" content="1200">
@@ -142,6 +142,7 @@ nav .btn{min-height:44px;padding:10px 20px;font-size:15px}
 .sec .ico svg{color:var(--hielo);width:24px;height:24px}
 .sec h3{font-size:17px}
 .sec p{color:var(--suave);font-size:15px;line-height:1.5;margin-top:4px}
+@media(max-width:1000px){.sec{flex-direction:column;align-items:flex-start;gap:12px}}
 @media(max-width:760px){.sec{flex-direction:column;align-items:flex-start;padding:18px;gap:12px}.sec p{display:none}.sec h3{font-size:16px}}
 
 /* pasos */
@@ -277,7 +278,13 @@ button.btn{font-family:Inter,sans-serif}
 .resultado{position:sticky;top:96px;background:linear-gradient(150deg,var(--pet2),var(--pet));color:#fff;border-radius:24px;padding:clamp(22px,3.5vw,34px);box-shadow:var(--sombra)}
 @media(max-width:900px){.resultado{position:static}}
 .resultado .eti{color:var(--hielo);margin-bottom:6px}
-.resultado .grande{font:800 clamp(34px,5vw,46px)/1.05 Montserrat,sans-serif;margin:4px 0 2px}
+.resultado{min-width:0;overflow:hidden}
+.resultado .grande{font:800 clamp(28px,7.5vw,44px)/1.1 Montserrat,sans-serif;margin:4px 0 2px;white-space:nowrap;max-width:100%}
+.pares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.par{background:rgba(205,232,241,.12);border:1px solid rgba(205,232,241,.25);border-radius:16px;padding:14px 12px;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.par span{display:block;font-size:13px;color:#cfe3ec;line-height:1.3}
+.par b{display:block;margin-top:6px;font:700 clamp(17px,4.6vw,22px)/1.15 Montserrat,sans-serif;white-space:nowrap;color:#fff}
+.resultado .calculo{margin-top:14px;font-size:14px;color:#d6eaf2;line-height:1.5}
 .resultado .sub{color:#d6eaf2;font-size:15px}
 .desglose{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid rgba(205,232,241,.25)}
 .desglose li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(205,232,241,.18);font-size:15px}
@@ -445,7 +452,7 @@ button.btn{font-family:Inter,sans-serif}
       <p>No somos una plataforma de repartidores: somos su operador logístico de última milla y respondemos por cada entrega.</p>
     </div>
     <div class="rejilla">
-      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-gente"/></svg></div><h3>Personal formal</h3><p>Selección, contratación y afiliación a seguridad social y ARL.</p></div>
+      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-gente"/></svg></div><h3>Mensajeros preparados</h3><p>Vinculados, capacitados y con experiencia, seleccionados por nosotros.</p></div>
       <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-coord"/></svg></div><h3>Coordinador asignado</h3><p>Un solo punto de contacto, con línea directa a su equipo.</p></div>
       <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-cambio"/></svg></div><h3>Reemplazos al instante</h3><p>Si alguien falta, cubrimos el turno sin frenar su operación.</p></div>
       <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-radar"/></svg></div><h3>Control de novedades</h3><p>Detectamos y resolvemos los imprevistos en ruta. Reacción inmediata.</p></div>
@@ -465,7 +472,7 @@ button.btn{font-family:Inter,sans-serif}
       <div class="tarj mal">
         <h3>Operación propia</h3>
         <ul>
-          <li><svg aria-hidden="true"><use href="#i-no"/></svg>Usted recluta, contrata y afilia a cada repartidor.</li>
+          <li><svg aria-hidden="true"><use href="#i-no"/></svg>Usted busca, selecciona y capacita a cada repartidor.</li>
           <li><svg aria-hidden="true"><use href="#i-no"/></svg>Improvisa cuando alguien no llega o renuncia.</li>
           <li><svg aria-hidden="true"><use href="#i-no"/></svg>Las novedades en ruta interrumpen su día.</li>
           <li><svg aria-hidden="true"><use href="#i-no"/></svg>El riesgo laboral recae sobre su empresa.</li>
@@ -552,7 +559,7 @@ button.btn{font-family:Inter,sans-serif}
         </ul>
       </div>
     </div>
-    <div class="express"><div class="ico"><svg aria-hidden="true"><use href="#i-rayo"/></svg></div><div><h3>Servicio express</h3><p>¿Un envío urgente? Lo recogemos y lo entregamos en cualquier punto de Medellín y el Área Metropolitana, <b>desde $25.000</b>.</p></div><a class="btn btn-h" href="https://wa.me/573001153309?text=Hola%20Domifaster%2C%20necesito%20un%20servicio%20express"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir un express</a></div>
+    <div class="express"><div class="ico"><svg aria-hidden="true"><use href="#i-rayo"/></svg></div><div><h3>Servicio express</h3><p>¿Un envío urgente? Lo recogemos y lo entregamos en cualquier punto de Medellín y el Área Metropolitana, <b>desde $30.000</b>.</p></div><a class="btn btn-h" href="https://wa.me/573001153309?text=Hola%20Domifaster%2C%20necesito%20un%20servicio%20express"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir un express</a></div>
   </div>
 </section>
 
@@ -641,7 +648,7 @@ button.btn{font-family:Inter,sans-serif}
       <div class="cab">
         <span class="eti">Trabaje con nosotros</span>
         <h2>Crezca con una empresa formal</h2>
-        <p>Súmese a nuestro equipo de mensajeros y líderes de grupo: trabajo formal, afiliación a seguridad social y ARL, y turnos estables para quien es puntual y quiere crecer.</p>
+        <p>Súmese a nuestro equipo de mensajeros y líderes de grupo: vinculación con Domifaster, capacitación y turnos estables para quien es puntual y quiere crecer.</p>
       </div>
       <ul class="req">
         <li>Moto propia</li><li>Celular con datos</li><li>Medellín y Área Metropolitana</li><li>Excelente actitud</li><li>Buena presentación personal</li><li>Diligencia y gestión en cada entrega</li>
@@ -724,8 +731,12 @@ button.btn{font-family:Inter,sans-serif}
       <span class="eti">Valor aproximado desde</span>
       <p class="grande" id="r-mes">$0</p>
       <p class="sub" id="r-sub">al mes · desde <span id="r-semana">$0</span> por semana</p>
-      <ul class="desglose" id="r-desglose"></ul>
-      <p class="letra">Calculado con nuestras tarifas mínimas: desde $18.500 la hora por mensajero, en turnos de 6 u 8 horas o por horas, desde $15.000 por entrega y desde $25.000 por envío express. El flete de ruta se pacta según las entregas por ruta y la zona. Es un cálculo de referencia, no una oferta. La tarifa final depende de la zona, los horarios y el volumen real, y se confirma en el diagnóstico. No incluye impuestos, si aplican.</p>
+      <div class="pares">
+        <div class="par"><span id="r-a-t">Por semana</span><b id="r-a">$0</b></div>
+        <div class="par"><span id="r-b-t">Por mensajero al mes</span><b id="r-b">$0</b></div>
+      </div>
+      <p class="calculo" id="r-calc"></p>
+      <p class="letra">Calculado con nuestras tarifas mínimas: desde $19.000 la hora por mensajero, desde $15.000 por entrega y desde $30.000 por envío express. El flete de ruta se pacta según las entregas por ruta y la zona. Es un valor de referencia, no una oferta: la tarifa final depende de la zona, los horarios y el volumen real, y se confirma en el diagnóstico. No incluye impuestos, si aplican.</p>
     </aside>
   </div>
 </section>
@@ -752,7 +763,7 @@ button.btn{font-family:Inter,sans-serif}
   <div class="wrap">
     <div class="cab"><span class="eti">Legal</span><h2 id="t-datos">Política de tratamiento de datos personales</h2><p>Domifaster S.A.S. cumple la Ley 1581 de 2012 y el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015).</p></div>
     <details><summary>Responsable del tratamiento</summary><p>Domifaster S.A.S., NIT 901.620.688-5, con domicilio en Medellín, Antioquia. Correo: domifaster.27@gmail.com. Celular y WhatsApp: 300 115 3309. Dirección física: Carrera 50 # 60-18, Medellín.</p></details>
-    <details><summary>Para qué usamos sus datos</summary><ul><li>Clientes y posibles clientes: responder cotizaciones, agendar el diagnóstico, prestar el servicio, facturar y enviar información del servicio.</li><li>Aspirantes a mensajeros: evaluar su postulación, contactarle sobre vacantes y, si es seleccionado, adelantar su vinculación.</li><li>Mensajeros y personal: administrar la relación de trabajo, la afiliación a seguridad social y ARL, la nómina y la operación diaria.</li></ul><p>No vendemos ni cedemos sus datos. Solo los compartimos con quienes necesitamos para prestar el servicio o cuando la ley lo exige.</p></details>
+    <details><summary>Para qué usamos sus datos</summary><ul><li>Clientes y posibles clientes: responder cotizaciones, agendar el diagnóstico, prestar el servicio, facturar y enviar información del servicio.</li><li>Aspirantes a mensajeros: evaluar su postulación, contactarle sobre vacantes y, si es seleccionado, adelantar su vinculación.</li><li>Mensajeros y personal: administrar la relación de servicio, los pagos semanales y la operación diaria.</li></ul><p>No vendemos ni cedemos sus datos. Solo los compartimos con quienes necesitamos para prestar el servicio o cuando la ley lo exige.</p></details>
     <details><summary>Sus derechos</summary><ul><li>Conocer, actualizar y corregir sus datos.</li><li>Pedir prueba de la autorización que nos dio.</li><li>Saber cómo hemos usado sus datos.</li><li>Revocar la autorización o pedir que borremos sus datos cuando no exista un deber legal o contractual de conservarlos.</li><li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li><li>Acceder gratis a sus datos.</li></ul></details>
     <details><summary>Cómo hacer una consulta o un reclamo</summary><p>Escríbanos a domifaster.27@gmail.com con su nombre, número de documento, lo que solicita y un dato de contacto. Respondemos las consultas en máximo 10 días hábiles y los reclamos en máximo 15 días hábiles, como indica la ley.</p></details>
     <details><summary>Vigencia</summary><p>Esta política rige desde el 18 de diciembre de 2026. Los datos se conservan mientras dure la finalidad para la que fueron recogidos y los plazos que exija la ley.</p></details>
@@ -772,7 +783,7 @@ button.btn{font-family:Inter,sans-serif}
 <script>
 {
 /* Tarifas mínimas confirmadas por Domifaster (17 dic 2026) */
-const TARIFA = {hora: 18500, entrega: 15000, express: 25000};
+const TARIFA = {hora: 19000, entrega: 15000, express: 30000};
 const SEMANAS_MES = 4.33;
 const WA = 'https://wa.me/573001153309?text=';
 const $ = i => document.getElementById(i);
@@ -786,6 +797,13 @@ const conTiempo = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => 
 const li = (a, b) => { const e = document.createElement('li'); const s = document.createElement('span'); s.textContent = a; const x = document.createElement('b'); x.textContent = b; e.append(s, x); return e; };
 
 /* ---------- cotizador ---------- */
+// Si un valor no cabe en su cuadro, se achica la letra hasta que quepa (nunca se sale del borde).
+function ajustar(el) {
+  el.style.fontSize = '';
+  let t = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollWidth > el.clientWidth + 1 && t > 12) { t -= 1; el.style.fontSize = t + 'px'; }
+}
+addEventListener('resize', () => ['r-mes', 'r-a', 'r-b'].forEach(i => ajustar($(i))));
 let ultimo = null;
 function calcular() {
   const modo = document.querySelector('input[name="modo"]:checked')?.value || 'turno';
@@ -813,15 +831,26 @@ function calcular() {
     lineas.push([`${r * dias} rutas por semana de ${q} entregas`, 'Flete por pactar']);
   }
   let mes = semana * SEMANAS_MES;
-  if (exp > 0) { const ex = exp * TARIFA.express; mes += ex; lineas.push([`${exp} express al mes × desde ${pesos(TARIFA.express)}`, pesos(ex) + ' / mes']); }
+  const expMes = exp * TARIFA.express;
+  mes += expMes;
+  const calc = lineas.map(([a]) => a).concat(exp > 0 ? [`${exp} express al mes desde ${pesos(TARIFA.express)}`] : []).join(' · ');
+  let a = ['Por semana', pesos(mes / SEMANAS_MES)], b = ['', ''];
+  if (modo === 'turno' || modo === 'horas') b = ['Por mensajero al mes', pesos(semana * SEMANAS_MES / num('c-mens', 1, 60))];
+  else if (modo === 'entregas') b = ['Por entrega', 'desde ' + pesos(TARIFA.entrega)];
   if (flete && !exp) {
     $('r-mes').textContent = 'Por ruta';
     $('r-sub').textContent = 'El flete se pacta según las entregas por ruta y la zona.';
+    a = ['Express', 'desde ' + pesos(TARIFA.express)]; b = ['Hora de mensajero', 'desde ' + pesos(TARIFA.hora)];
   } else {
     $('r-mes').textContent = pesos(mes);
-    $('r-sub').replaceChildren(document.createTextNode(flete ? 'al mes en express, más el flete de ruta por pactar' : 'al mes · desde '), ...(flete ? [] : [Object.assign(document.createElement('span'), {id: 'r-semana', textContent: pesos(mes / SEMANAS_MES)}), document.createTextNode(' por semana')]));
+    $('r-sub').textContent = flete ? 'al mes en express, más el flete de ruta por pactar' : 'al mes';
+    if (flete) { a = ['Express al mes', pesos(expMes)]; b = ['Flete de ruta', 'Por pactar']; }
   }
-  const ul = $('r-desglose'); ul.replaceChildren(...lineas.map(([a, b]) => li(a, b)));
+  $('r-a-t').textContent = a[0]; $('r-a').textContent = a[1];
+  $('r-b-t').textContent = b[0]; $('r-b').textContent = b[1];
+  $('r-b').parentElement.hidden = !b[0];
+  $('r-calc').textContent = calc;
+  ajustar($('r-mes')); ajustar($('r-a')); ajustar($('r-b'));
   const nombres = {turno: 'por turno', horas: 'por hora', entregas: 'por entrega', flete: 'por flete de ruta'};
   ultimo = {modo, detalle: detalle + (exp ? `, ${exp} express al mes` : ''), mes: flete ? Math.round(exp * TARIFA.express) : Math.round(mes)};
   const valor = flete ? 'flete por pactar' : `desde ${pesos(mes)} al mes`;
