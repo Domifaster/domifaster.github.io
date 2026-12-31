@@ -307,6 +307,201 @@ button.btn{font-family:Inter,sans-serif}
 .panel h3{margin:28px 0 12px}
 .scroll{overflow-x:auto}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--linea)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;white-space:normal;color:var(--suave)}.stack td:empty{display:none}}
+/* ---------- el viaje (entrada con movimiento) ---------- */
+#viaje{--ac:#3fb6e0;--margen:max(20px,5vw)}
+#viaje{margin:0;color-scheme:light;background:var(--pet);color:var(--pet);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+#viaje h1,#viaje h2{font-family:Montserrat,system-ui,sans-serif;font-weight:800;line-height:1.06;letter-spacing:-.015em;margin:0;text-wrap:balance}
+#viaje h1{font-size:clamp(36px,10.4vw,72px)}
+#viaje h2{font-size:clamp(30px,8.4vw,60px)}
+#viaje p{margin:14px 0 0;text-wrap:pretty;max-width:34em}
+#viaje button,#viaje a{font:inherit;color:inherit}
+#viaje :focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+#viaje #escena{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block}
+#viaje #nube{position:fixed;inset:0;height:100lvh;background:#f3fafc;opacity:0;pointer-events:none}
+#viaje .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:99px;background:var(--pet);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+#viaje .n .btn{background:var(--hielo);color:var(--pet)}
+#viaje main{position:relative;z-index:2}
+#viaje .fija{position:sticky;top:0;height:100vh;height:100svh;padding:clamp(76px,11svh,110px) var(--margen) 0;pointer-events:none}
+#viaje .fija::before{content:"";position:absolute;inset:-14vh 0 auto;height:calc(var(--fin,45vh) + 14vh + 78px);background:linear-gradient(rgba(233,246,250,.96) calc(100% - 74px),rgba(233,246,250,0))}
+#viaje .n .fija::before{background:linear-gradient(rgba(3,38,68,.97) calc(100% - 74px),rgba(3,38,68,0))}
+#viaje #cobertura .fija::before,.osc #viaje #app .fija::before{display:none}
+.osc #viaje #app{color:#fff}
+#viaje #app .copia{transition:color .2s}
+.primera #viaje .ver .copia>*:not(.acc){visibility:hidden}
+.primera #viaje #tranquilo .fija::before{opacity:0}
+#viaje .copia{position:relative}
+#viaje .ver .copia :is(a,button){pointer-events:auto}
+#viaje .n{color:#fff}
+#viaje .guia{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+#viaje .guia svg{width:20px;height:20px;flex:none}
+#viaje .acc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:20px}
+#viaje dl{margin:16px 0 0;display:grid;max-width:480px}
+#viaje dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(205,232,241,.32)}
+#viaje dt{font-weight:500}
+#viaje dd{margin:0;white-space:nowrap;font-size:15px}
+#viaje dd b{font:800 clamp(25px,7vw,36px)/1 Montserrat,sans-serif;margin-left:5px;letter-spacing:-.01em}
+#viaje small{display:block;font-size:13px;line-height:1.45;margin-top:10px;max-width:480px;opacity:.86}
+#viaje .datos{display:grid;gap:2px;margin-top:14px;font-weight:600}
+#viaje #aviso{margin-top:10px;font-size:15px;min-height:1.5em}
+#viaje #rotulos{position:fixed;inset:0;z-index:1;pointer-events:none;font-weight:600;font-size:14px;color:var(--pet)}
+#viaje #rotulos span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;line-height:20px;text-shadow:0 0 5px #dff0f6,0 0 5px #dff0f6,0 0 3px #dff0f6}
+#viaje #rotulos .gr{font:800 19px/24px Montserrat,sans-serif}
+#viaje #tel{position:fixed;z-index:1;left:0;top:0;border:11px solid #051a2d;border-radius:36px;pointer-events:none;visibility:hidden;box-shadow:0 0 0 1.5px #4f7c9b,0 24px 60px rgba(0,8,18,.55);overflow:hidden}
+#viaje #tel i{position:absolute;left:0;right:0;font-style:normal;color:var(--pet)}
+#viaje #tel .ar{top:0;padding:10px 10px 8px;background:var(--pet);color:#fff;display:flex;align-items:center;gap:6px;white-space:nowrap;font:700 12.5px/1.1 Montserrat,sans-serif}
+#viaje #tel .ar img{width:18px;height:18px}
+#viaje #tel .ar b{margin-left:auto;font:600 11px Inter,sans-serif;background:var(--ac);color:var(--pet);border-radius:9px;padding:4px 6px;white-space:nowrap}
+#viaje #tel .ab{bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:12px 13px 13px;font-size:13px;line-height:1.3}
+#viaje #tel .cu{display:flex;gap:8px;margin-bottom:10px}
+#viaje #tel .cu span{flex:1;background:#e6f3f8;border-radius:11px;padding:7px 9px}
+#viaje #tel .cu b{display:block;font:800 22px/1.05 Montserrat,sans-serif}
+#viaje #tel .ps{display:flex;justify-content:space-between;font-weight:600;font-size:12.5px}
+#viaje #tel .ps span{opacity:.45}
+#viaje #tel .ps .ya{opacity:1}
+#viaje #tel .ba{height:6px;border-radius:6px;background:#d6e8f0;margin-top:7px;overflow:hidden}
+#viaje #tel .ba u{display:block;height:100%;background:var(--ac);border-radius:6px;transform-origin:0 0}
+#viaje .elige{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;max-width:400px}
+#viaje .elige button{min-height:44px;padding:8px 10px;border-radius:14px;border:1.5px solid #7fb0c6;background:rgba(255,255,255,.8);color:var(--pet);font-size:15px;font-weight:600;cursor:pointer}
+#viaje .elige button[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff}
+#viaje #cortina{position:fixed;z-index:3;top:-5vh;bottom:-5vh;left:-20vw;width:140vw;height:110lvh;visibility:hidden;pointer-events:none;background:linear-gradient(90deg,var(--ac) 0 2.5%,var(--hielo) 2.5% 6%,var(--pet) 6% 94%,var(--hielo) 94% 97.5%,var(--ac) 97.5%)}
+#viaje #cortina::after{content:"";position:absolute;left:0;right:0;top:50%;height:10px;margin-top:-5px;background:repeating-linear-gradient(90deg,#cde8f1 0 56px,transparent 56px 112px);opacity:.9}
+#viaje .abre{position:fixed;z-index:4;left:0;top:0;visibility:hidden;pointer-events:none;max-width:min(236px,58vw);background:#fff;color:var(--pet);border-radius:16px;padding:9px 13px;font-size:15px;line-height:1.3;font-weight:600;box-shadow:0 8px 24px rgba(0,20,40,.28)}
+#viaje .abre::after{content:"";position:absolute;left:var(--p,20px);bottom:-7px;width:15px;height:15px;background:inherit;transform:rotate(45deg);border-radius:0 0 4px 0}
+#viaje .abre.az{background:var(--ac)}
+#viaje .abre.pe{background:var(--pet);color:#fff;box-shadow:0 0 0 1.5px #4f7c9b,0 8px 24px rgba(0,20,40,.4)}
+#viaje .abre small{margin:0;opacity:1;font-weight:500;color:#3c5a6e}
+#viaje .abre.pe small{color:#bcd9e6}
+#viaje .abre b{display:block;font:800 16px/1.2 Montserrat,sans-serif}
+#viaje .dia{display:flex;align-items:flex-end;gap:3px;height:34px;margin:7px 0 3px}
+#viaje .dia i{flex:1;background:#bcd9e6;border-radius:3px 3px 0 0}
+#viaje .dia i.p{background:var(--ac)}
+#viaje .chulo{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:20px;background:var(--ac);margin-right:7px;vertical-align:-4px}
+#viaje .chulo svg{width:13px;height:13px}
+#viaje #riel{position:fixed;z-index:6;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(500px,calc(100% - 24px));height:52px;border-radius:26px;background:rgba(2,39,70,.93);box-shadow:0 0 0 1px rgba(205,232,241,.24);display:grid;grid-template-columns:minmax(0,1fr) auto;padding:0 4px 0 6px;color:#fff}
+#viaje .puntos{position:relative;display:grid;grid-template-columns:repeat(10,1fr)}
+#viaje #riel button{position:relative;background:none;border:0;padding:0;cursor:pointer;height:52px;color:#fff}
+#viaje .puntos button::before{content:"";position:absolute;top:12px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:9px;background:#5b86a1}
+#viaje .puntos button.ya::before{background:var(--ac)}
+#viaje .puntos button[aria-current]::before{background:#fff;box-shadow:0 0 0 3px var(--ac)}
+#viaje .puntos hr{position:absolute;top:15.5px;left:5%;right:5%;height:2px;margin:0;border:0;background:#2b5876}
+#viaje .puntos hr+hr{background:var(--ac);transform-origin:0 0;transform:scaleX(0)}
+#viaje #parada{position:absolute;left:0;right:0;bottom:7px;text-align:center;color:#fff;font-size:13px;line-height:18px;font-weight:600;pointer-events:none}
+#viaje .nogl #escena{object-fit:cover}
+#viaje #foto{position:fixed;inset:0;height:100lvh;background:var(--hielo) center bottom/cover no-repeat}
+@media(min-width:800px) and (min-aspect-ratio:1/1){#viaje .fija{display:flex;align-items:center;padding-block:90px 80px}
+#viaje .copia{width:min(42vw,560px);margin-left:max(0px,(100vw - 1400px)/2)}
+#viaje .fija::before{inset:-14vh auto -14vh 0;width:66%;height:auto;background:linear-gradient(90deg,rgba(233,246,250,.94) 52%,rgba(233,246,250,0))}
+#viaje .n .fija::before{background:linear-gradient(90deg,rgba(3,38,68,.9) 48%,rgba(3,38,68,0))}
+#viaje{font-size:18px}
+#viaje h1{font-size:clamp(40px,4.6vw,70px)}
+#viaje h2{font-size:clamp(36px,4.2vw,62px)}
+#viaje #rotulos{font-size:16px}
+
+}
+@media(max-height:640px){#viaje h1{font-size:34px}
+#viaje h2{font-size:28px}
+#viaje{font-size:16px}
+#viaje .fija{padding-top:78px}
+#viaje p{margin-top:9px}
+#viaje .acc{margin-top:12px}
+}
+@media(max-width:375px){#viaje dt{font-size:14.5px}
+#viaje dd{font-size:14px}
+#viaje dd b{font-size:23px}
+}
+@media(max-width:350px){#viaje{font-size:15px}
+#viaje dt,#viaje dd{font-size:14px}
+#viaje dd b{font-size:21px}
+}
+@media(max-height:600px) and (max-aspect-ratio:1/1){#viaje h1{font-size:26px}
+#viaje .elige{margin-top:6px;gap:6px}
+#viaje dl div{padding:6px 0}
+#viaje .abre[data-i="0"]{display:none}
+}
+@media(max-height:680px) and (max-aspect-ratio:1/1),(max-height:480px){#viaje .abre[data-i="9"]{display:none}
+}
+@media(min-width:1500px) and (min-aspect-ratio:1/1){#viaje h1{font-size:60px}
+}
+@media(max-height:480px){#viaje .fija{padding-block:62px 60px!important}
+#viaje .copia{width:48vw!important}
+#viaje h1,#viaje h2{font-size:26px}
+#viaje dl{margin-top:4px}
+#viaje dl div{padding:4px 0}
+#viaje dd b{font-size:22px}
+#viaje small{margin-top:6px}
+#viaje .btn{min-height:44px}
+#viaje .acc,#viaje .datos{margin-top:8px}
+#viaje #aviso{margin-top:4px}
+}
+
+#viaje section{padding:0}#viaje section .fija{padding-inline:var(--margen)}
+#viaje .btn{border:0;box-shadow:none;font-size:16px;text-decoration:none}#viaje .btn:hover{transform:none}#viaje .acc .btn{flex:none}
+@media(min-width:800px) and (min-aspect-ratio:1/1){#viaje .copia{margin-left:max(0px,calc((100vw - 1160px)/2 + var(--pad) - var(--margen)))}#viaje h1{font-size:clamp(36px,4.2vw,60px)}#viaje h2{font-size:clamp(34px,3.8vw,56px)}}
+@media(min-width:800px) and (max-height:480px){#viaje h1,#viaje h2{font-size:26px}}
+#viaje .enlace{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;text-underline-offset:4px}
+#viaje small .enlace{min-height:0;font-size:inherit;padding:6px 0;margin:-6px 0}
+nav[aria-label=Principal]{position:fixed;left:0;right:0}
+.en-viaje .wa{display:none}
+:root:not([data-barra=petroleo]) .en-viaje nav{background:rgba(224,241,247,.9);border-bottom-color:transparent}
+:root:not([data-barra=petroleo]) .en-viaje.osc nav:not(.abierto){background:rgba(2,39,70,.86)}
+:root:not([data-barra=petroleo]) .en-viaje.osc nav:not(.abierto) :is(.marca,.menu-btn){color:var(--hielo)}
+:root:not([data-barra=petroleo]) .en-viaje.osc nav:not(.abierto) ul a{color:#cfe3ec}
+:root:not([data-barra=petroleo]) .en-viaje.osc nav:not(.abierto) .btn{background:var(--hielo);color:var(--pet)}
+:root:not([data-barra=petroleo]) .en-viaje.osc nav:not(.abierto) .m-p{display:none}:root:not([data-barra=petroleo]) .en-viaje.osc nav:not(.abierto) .m-h{display:block}
+@media(max-height:480px){nav .wrap{min-height:56px;padding-block:2px}}
+@media(max-width:700px){footer{padding-bottom:104px}}
+.hero .resumen{margin:0}.hero h2{color:#fff}
+.pie2{margin-top:28px;padding-top:20px;border-top:1px solid #16426a}footer .pie2{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+#modo{min-height:44px;margin-top:10px;padding:8px 18px;border-radius:99px;border:1.5px solid #5b86a1;background:none;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.sale{grid-column:1/-1;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--alt);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5;margin:0}
+#nota-wa{position:fixed;z-index:60;left:50%;bottom:22px;transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:#fff;color:#022746;border-radius:18px;padding:16px 18px;box-shadow:0 14px 44px rgba(0,16,32,.45);font-size:15px;line-height:1.45}#nota-wa p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}#nota-wa button{min-height:44px;margin-top:8px;padding:8px 20px;border:0;border-radius:99px;background:#022746;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.fcard .borrador,.resultado .borrador{border-radius:12px;margin-bottom:18px;text-align:left;padding:10px 14px}
+/* ---------- una pantalla por parada ---------- */
+html{scroll-snap-type:y mandatory;scroll-padding-top:0;scrollbar-width:none;background:#022746}html::-webkit-scrollbar{display:none}
+@media(pointer:fine){html{scroll-snap-type:none}}
+html.con-ficha{overflow:hidden}
+#viaje section{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
+#viaje .fija{position:fixed;inset:0 0 auto;height:100vh;height:100svh;visibility:hidden}
+@media not all and (min-width:800px) and (min-aspect-ratio:1/1){#viaje .fija::before{top:0;height:calc(var(--fin,45vh) + 78px);background:linear-gradient(rgb(233,246,250) calc(100% - 74px),rgba(233,246,250,0))}#viaje .n .fija::before{background:linear-gradient(rgb(3,38,68) calc(100% - 74px),rgba(3,38,68,0))}}
+#viaje .copia{will-change:transform}
+#viaje .elige button,#viaje .btn,#viaje button.enlace{font-family:Inter,sans-serif}
+#viaje button.enlace{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;text-align:left;color:inherit}
+#viaje .guia{justify-content:space-between;max-width:400px;margin-top:8px;gap:8px}#viaje .guia .enlace{font-size:15px}
+#viaje .elige{margin-top:2px}
+#viaje .puntos{grid-template-columns:repeat(12,1fr)}
+#viaje .puntos hr{left:4.17%;right:4.17%}
+#riel-wa{display:grid;place-items:center;width:44px;height:44px;align-self:center;margin:0 2px 0 6px;border-radius:50%;background:#25d366;color:#fff}#riel-wa svg{width:25px;height:25px}
+#viaje .dias{max-width:min(236px,62vw);font-size:14px}#viaje .dias small{color:#3c5a6e;line-height:1.3}
+#viaje .horas{display:grid;grid-template-columns:1fr 1fr;font-size:12.5px;line-height:1.2;color:#0f5f86;margin-bottom:6px;text-align:center}#viaje .horas span:first-child{padding-right:14%}#viaje .horas span:last-child{padding-left:12%}
+#viaje .fase{position:fixed;z-index:4;left:0;top:0;visibility:hidden;pointer-events:none;display:flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 4px;border-radius:15px;background:#fff;color:var(--pet);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 5px 16px rgba(0,16,32,.35)}
+#viaje .fase i{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--pet);color:#fff;font:800 13px/1 Montserrat,sans-serif}
+#ver-mov{display:none}.quieto #viaje #ver-mov{display:block;position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 60px);min-height:44px;padding:8px 20px;border:0;border-radius:99px;background:#fff;color:#022746;font:600 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,16,32,.35);cursor:pointer;white-space:nowrap}
+.quieto #viaje section{height:100vh;height:100svh}
+footer{position:relative;z-index:10;scroll-snap-align:end}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:nth-child(2){grid-row:span 2}footer .pie2{grid-template-columns:minmax(0,1fr)!important}footer{padding-bottom:86px}}
+@media(max-width:370px){.guia span{font-size:14px}}
+@media(max-height:480px){#viaje .elige{gap:6px}#viaje .guia{margin-top:0}}
+/* ---------- fichas ---------- */
+dialog.ficha{border:0;padding:0;margin:auto;width:min(1080px,94vw);max-width:none;max-height:88vh;background:var(--bg);color:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 30px 90px rgba(0,12,26,.5)}
+dialog.ficha[open]{display:grid;grid-template-rows:auto minmax(0,1fr);animation:sube .28s cubic-bezier(.2,.8,.3,1)}
+dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){dialog.ficha[open]{animation:none}}
+.asa{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px var(--pad);background:var(--hielo);color:var(--pet)}
+.asa b{font:700 17px/1.2 Montserrat,sans-serif}
+.asa .cerrar{min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--pet);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.rueda{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.rueda section{padding-block:clamp(26px,4vw,44px)}
+.rueda section.hero{padding-block:clamp(26px,4vw,44px)}
+.rueda .cab{margin-bottom:clamp(20px,3vw,34px)}.rueda h2{font-size:clamp(25px,3.4vw,36px)}
+.rueda .trabaja .wrap,.rueda .contacto .wrap{align-items:start}.rueda .express{margin-top:0}
+.rueda .resultado{top:16px}.rueda .fcard{box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.rueda .logo-grande{max-width:300px}
+#tira{position:sticky;top:0;z-index:5;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;padding:10px var(--pad);background:var(--pet);color:#fff;font-size:14px}#tira b{font:800 20px/1.2 Montserrat,sans-serif}
+@media(min-width:901px){#tira{display:none}}
+@media(max-width:799px){dialog.ficha{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:100%;max-height:86vh;max-height:86svh;border-radius:24px 24px 0 0}}
+#nota-wa:popover-open{margin:0;inset:auto auto 22px 50%}
+@media(max-height:760px) and (max-aspect-ratio:1/1){#viaje .abre[data-i="9"]{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,q=c;while(q=q.previousElementSibling)i+=q.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -347,6 +542,7 @@ button.btn{font-family:Inter,sans-serif}
       <li><a href="#sectores">Sectores</a></li>
       <li><a href="#como-funciona">Cómo funciona</a></li>
       <!-- <li><a href="#clientes">Clientes</a></li>  ACTIVAR cuando estén los clientes -->
+      <li><a href="#tecnologia">Tecnología</a></li>
       <li><a href="#trabaja">Trabaje con nosotros</a></li>
     </ul>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="t">Menú</span></button>
@@ -354,95 +550,52 @@ button.btn{font-family:Inter,sans-serif}
   </div>
 </nav>
 
-<header class="hero" id="inicio">
-  <div class="wrap">
-    <div>
-      <span class="eti">Mensajería profesional en Medellín</span>
-      <h1>Su crecimiento, nuestra logística.</h1>
-      <p class="sub">Organizamos toda su operación de domicilios con un servicio profesional, para que usted delegue la logística y se dedique a hacer crecer su empresa.</p>
-      <ul class="ventajas">
+<div id="viaje">
+<canvas id="escena" role="img" aria-label="Animación: un mensajero de Domifaster recibe un pedido, cruza el trancón y las montañas, resuelve una llanta chuzada, lo entrega a una clienta feliz, liquida con despacho y recibe a una compañera nueva"></canvas>
+<div id="nube"></div><div id="cortina"></div>
+<div id="rotulos" aria-hidden="true"></div>
+<div id="tel" aria-hidden="true"><i class="ar"><img src="viaje/logo-claro.png" alt="">Su operación hoy<b>En vivo</b></i><i class="ab"><span class="cu"><span><b>8</b>en turno</span><span><b>124</b>entregas hoy</span></span><span class="ps"><span>Recogido</span><span>En ruta</span><span>Entregado</span></span><span class="ba" style="display:block"><u></u></span></i></div>
+<div aria-hidden="true">
+<div class="abre pe" data-i="0" data-n="cocina" data-a="0" data-b=".40"><small>Pedido nuevo</small><b data-que="0"></b></div>
+<div class="abre dias" data-i="3" data-n="men" data-a=".34" data-b=".90"><small>Ejemplo: los pedidos de un restaurante</small><div class="dia"><i style="height:18%"></i><i class="p" style="height:88%"></i><i class="p" style="height:100%"></i><i style="height:30%"></i><i style="height:22%"></i><i class="p" style="height:80%"></i><i class="p" style="height:94%"></i><i style="height:26%"></i></div><div class="horas"><span>Almuerzo</span><span>Noche</span></div>A esas horas hay más mensajeros.</div>
+<div class="abre" data-i="5" data-n="men" data-a=".225" data-b=".31">Se chuzó la llanta.</div>
+<div class="abre pe" data-i="5" data-n="men" data-a=".33" data-b=".45"><small>Coordinador</small>Tranquilo, ya va el relevo.</div>
+<div class="abre az iz" data-i="5" data-n="rel" data-a=".53" data-b=".68">Siga usted en mi moto.</div>
+<div class="abre" data-i="5" data-n="men" data-a=".73" data-b=".92">¡Gracias! El pedido sigue.</div>
+<div class="abre" data-i="6" data-n="men" data-a=".21" data-b=".33">Buenas noches, ya estoy en portería.</div>
+<div class="abre az" data-i="6" data-n="cli" data-a=".355" data-b=".48"><small style="color:#022746">Clienta</small>¡Ya abro la puerta!</div>
+<div class="abre pe" data-i="6" data-n="cel" data-a=".53" data-b=".78"><small>Celador</small>Siga, bien pueda.</div>
+<div class="fase"><i>1</i>Diagnóstico</div><div class="fase"><i>2</i>Prueba</div><div class="fase"><i>3</i>Operación</div><div class="fase"><i>4</i>Optimización</div>
+<div class="abre az" data-i="8" data-n="cli" data-a=".625" data-b=".77" data-que="1"></div>
+<div class="abre pe iz" data-i="8" data-n="men" data-a=".795" data-b=".95"><span class="chulo"><svg viewBox="0 0 12 12" fill="none" stroke="#022746" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 5 9l5-6"/></svg></span>Entregado</div>
+<div class="abre iz" data-i="9" data-n="des" data-a=".43" data-b=".62"><small>Despacho</small>Todo cuadrado. ¡Buen turno!</div>
+<div class="abre pe" data-i="9" data-n="rut" data-a=".78" data-b=".95"><small>Rutas</small>Mañana le tengo otra.</div>
+<div class="abre az" data-i="10" data-n="men" data-a=".42" data-b=".90">¡Bienvenida al equipo!</div>
+</div>
+<main>
+<section id="inicio"><div class="fija"><div class="copia"><h1>Su crecimiento, nuestra logística.</h1><p>Usted se dedica a crecer. Nosotros llevamos el pedido.</p><div class="guia"><span>¿Qué enviamos hoy?</span><button class="enlace" data-ficha="sectores">Conozca Domifaster</button></div><div class="elige" role="group" aria-label="Qué enviamos hoy"><button id="e0">Hamburguesa</button><button id="e1">Medicamentos</button><button id="e2">Mercado</button><button id="e3">Paquete</button></div></div></div></section>
+<section id="app" class="osc1"><div class="fija"><div class="copia"><h2>Su operación, en la palma de la mano</h2><p>Mire quién está en turno, qué se entregó y a qué hora.</p><small>Imagen ilustrativa. <button class="enlace" data-ficha="tecnologia">Ver la tecnología</button></small></div></div></section>
+<section id="cobertura"><div class="fija"><div class="copia"><h2>Cobertura total</h2><p>Medellín, área metropolitana y Oriente Antioqueño.</p></div></div></section>
+<section id="horapico"><div class="fija"><div class="copia"><h2>Listos en su hora pico</h2><p>Más mensajeros a las horas en que más le piden.</p><button class="enlace" data-ficha="modalidades">Ver las modalidades</button></div></div></section>
+<section id="tranquilo"><div class="fija"><div class="copia"><h2>Su tiempo vuelve a su negocio</h2><p>Usted delega la logística. El viaje lo hacemos nosotros.</p><div class="acc"><button class="btn" id="subir">Subirme a la moto</button><button class="enlace" data-ficha="cambio">Ver qué cambia</button></div></div></div></section>
+<section id="novedades" class="n"><div class="fija"><div class="copia"><h2>Si algo pasa, su pedido sigue</h2><p>Nosotros resolvemos el imprevisto. Usted sigue en lo suyo.</p><button class="enlace" data-ficha="servicio">Ver todo lo que asumimos</button></div></div></section>
+<section id="porteria" class="n"><div class="fija"><div class="copia"><h2>Su cliente también es nuestro cliente</h2><p>Por eso trabajamos con líderes de grupo y altos estándares de calidad en cada entrega.</p></div></div></section>
+<section id="fases" class="n"><div class="fija"><div class="copia"><h2>Paso a paso, a su medida</h2><p>Empezamos por conocer su negocio y avanzamos con sus propios resultados.</p><button class="enlace" data-ficha="como-funciona">Ver cómo funciona</button></div></div></section>
+<section id="entrega" class="n"><div class="fija"><div class="copia"><h2>Entregas inteligentes</h2><p>Seguimiento y trazabilidad de cada pedido.</p><button class="enlace" data-ficha="express">¿Es urgente? Pida un express</button></div></div></section>
+<section id="tarifas" class="n"><div class="fija"><div class="copia"><h2>Cuentas claras</h2><dl><div><dt>Hora por mensajero</dt><dd>desde <b>$19.000</b></dd></div><div><dt>Entrega</dt><dd>desde <b>$15.000</b></dd></div><div><dt>Servicio express</dt><dd>desde <b>$30.000</b></dd></div></dl><small>Valores de referencia. La tarifa final se confirma en el diagnóstico. No incluye impuestos, si aplican.</small><div class="acc"><button class="btn" data-ficha="cotizar">Calcular mi operación</button></div></div></div></section>
+<section id="equipo" class="n"><div class="fija"><div class="copia"><h2>Crezca con una empresa formal</h2><p>¿Tiene moto y ganas de crecer? Súmese a nuestro equipo.</p><div class="acc"><button class="btn" data-ficha="trabaja">Quiero postularme</button></div></div></div></section>
+<section id="proxima" class="n"><div class="fija"><div class="copia"><h2>¿Llevamos la próxima?</h2><p>Cuéntenos de su negocio y le armamos una propuesta.</p><div class="acc"><button class="btn" data-ficha="cotizar">Cotizar ahora</button><button class="enlace" data-ficha="contacto">Hablar con nosotros</button></div></div></div></section>
+</main>
+<button id="ver-mov" type="button">Ver con movimiento</button>
+<div id="riel" role="navigation" aria-label="Paradas del recorrido"><div class="puntos"><hr><hr id="avance"><button data-ir="0" aria-label="Toma del pedido"></button><button data-ir="1" aria-label="La ruta en el celular"></button><button data-ir="2" aria-label="Cobertura"></button><button data-ir="3" aria-label="Hora pico"></button><button data-ir="4" aria-label="Montañas"></button><button data-ir="5" aria-label="Llanta chuzada"></button><button data-ir="6" aria-label="Portería"></button><button data-ir="7" aria-label="Paso a paso"></button><button data-ir="8" aria-label="Entrega"></button><button data-ir="9" aria-label="Cuentas y tarifas"></button><button data-ir="10" aria-label="El equipo"></button><button data-ir="11" aria-label="La próxima entrega"></button><span id="parada" aria-hidden="true"></span></div><a id="riel-wa" href="https://wa.me/573001153309" aria-label="Escribir a Domifaster por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a></div>
+</div>
+<dialog class="ficha" id="f-sectores" aria-label="Conozca Domifaster"><div class="asa"><b>Conozca Domifaster</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<section class="hero"><div class="wrap"><div><span class="eti">Mensajería profesional en Medellín</span><h2>Quiénes somos</h2><p class="sub">Organizamos toda su operación de domicilios con un servicio profesional, para que usted delegue la logística y se dedique a hacer crecer su empresa.</p></div><ul class="ventajas resumen">
         <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Entregas inteligentes:</b> seguimiento y trazabilidad de cada pedido.</span></li>
         <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Estrategia logística personalizada</b> según los requerimientos de su negocio.</span></li>
         <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Cobertura total</b> en Medellín, área metropolitana y Oriente Antioqueño.</span></li>
         <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Tecnología propia:</b> tenga el control de su operación.</span></li>
-      </ul>
-      <div class="acc">
-        <a class="btn btn-h" href="#cotizar">Cotizar ahora</a>
-        <a class="btn btn-o" href="#como-funciona">Ver cómo funciona</a>
-      </div>
-    </div>
-    <div class="ilus"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Ilustración: mensajero de Domifaster en moto recorriendo una ruta de entregas con las montañas de Medellín al fondo">
-  <defs>
-    <linearGradient id="hc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3c66"/><stop offset="1" stop-color="#1f6a99"/></linearGradient>
-    <linearGradient id="hv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cde8f1"/><stop offset="1" stop-color="#a6d5e8"/></linearGradient>
-    <linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cde8f1"/></linearGradient>
-    <clipPath id="hcl"><rect width="640" height="480" rx="28"/></clipPath>
-  </defs>
-  <g clip-path="url(#hcl)">
-    <rect width="640" height="480" fill="url(#hc)"/>
-    <circle cx="505" cy="98" r="52" fill="#cde8f1" opacity=".9"/>
-    <circle cx="505" cy="98" r="78" fill="#cde8f1" opacity=".12"/>
-    <path d="M0 220 L80 158 L150 196 L235 118 L318 180 L392 128 L470 184 L556 136 L640 176 V480 H0Z" fill="#3a80ad" opacity=".5"/>
-    <path d="M0 262 L96 204 L182 250 L265 188 L350 246 L440 198 L526 240 L640 206 V480 H0Z" fill="#1b5582"/>
-    <path d="M265 188 L350 246 L318 250Z" fill="#124670"/>
-    <path d="M440 198 L526 240 L498 244Z" fill="#124670"/>
-    <g fill="#cde8f1" opacity=".75">
-      <rect x="60" y="262" width="16" height="40"/><rect x="80" y="248" width="14" height="54"/><rect x="98" y="270" width="18" height="32"/>
-      <rect x="470" y="258" width="14" height="44"/><rect x="488" y="242" width="18" height="60"/><rect x="510" y="266" width="14" height="36"/><rect x="528" y="254" width="16" height="48"/>
-    </g>
-    <path d="M0 480 V318 C140 292 250 326 340 314 C440 300 520 286 640 300 V480Z" fill="#022746"/>
-    <path d="M-20 452 C120 400 220 430 330 404 C440 378 520 392 660 360" fill="none" stroke="url(#hv)" stroke-width="40" stroke-linecap="round"/>
-    <path d="M-20 452 C120 400 220 430 330 404 C440 378 520 392 660 360" fill="none" stroke="#022746" stroke-width="3" stroke-dasharray="18 16"/>
-    <g opacity=".7" stroke="#cde8f1" stroke-width="5" stroke-linecap="round">
-      <path d="M92 300 H150"/><path d="M70 322 H138"/><path d="M104 344 H156"/>
-    </g>
-    <ellipse cx="318" cy="414" rx="150" ry="12" fill="#011a2f" opacity=".55"/>
-    <g>
-      <circle cx="222" cy="372" r="44" fill="#011a2f"/><circle cx="222" cy="372" r="27" fill="#cde8f1"/><circle cx="222" cy="372" r="9" fill="#022746"/>
-      <circle cx="420" cy="372" r="44" fill="#011a2f"/><circle cx="420" cy="372" r="27" fill="#cde8f1"/><circle cx="420" cy="372" r="9" fill="#022746"/>
-      <path d="M222 372 L300 320 L388 320 L420 372" fill="none" stroke="#0a3355" stroke-width="12" stroke-linejoin="round"/>
-      <path d="M180 312 C200 296 250 292 282 300 L360 300 C384 300 400 288 410 270 L432 274 C426 306 404 334 372 340 L230 340 C204 340 186 332 180 312Z" fill="#3fb6e0"/>
-      <path d="M180 312 C200 296 250 292 282 300 L300 300 C292 318 270 330 240 334 L230 340 C204 340 186 332 180 312Z" fill="#2a97c2"/>
-      <path d="M402 278 L430 236" stroke="#011a2f" stroke-width="9" stroke-linecap="round"/>
-      <path d="M420 238 L446 230" stroke="#011a2f" stroke-width="9" stroke-linecap="round"/>
-      <path d="M420 372 L408 318" stroke="#011a2f" stroke-width="10" stroke-linecap="round"/>
-      <rect x="148" y="214" width="112" height="92" rx="12" fill="url(#hb)"/>
-      <rect x="148" y="214" width="112" height="16" rx="8" fill="#ffffff"/>
-      <path d="M190 242 H222 C236 242 246 252 246 266 C246 280 236 290 222 290 H200 L216 276 H222 C228 276 232 272 232 266 C232 260 228 256 222 256 H190Z" fill="#022746"/>
-      <path d="M198 262 L210 262 L202 274 L212 274 L192 292 L200 278 L190 278Z" fill="#022746"/>
-    </g>
-    <g>
-      <path d="M296 300 L270 236 C266 224 274 212 288 212 L324 212 C338 212 346 222 350 234 L366 288 Z" fill="#022746"/>
-      <path d="M300 300 L284 340 L300 346 L328 300Z" fill="#0b3c66"/>
-      <path d="M324 302 L370 300 L382 334 L364 336 L358 316 L326 316Z" fill="#0b3c66"/>
-      <rect x="360" y="330" width="30" height="10" rx="5" fill="#011a2f"/>
-      <path d="M330 232 C360 238 390 244 418 238" fill="none" stroke="#022746" stroke-width="20" stroke-linecap="round"/>
-      <circle cx="420" cy="238" r="9" fill="#f2c9a5"/>
-      <circle cx="318" cy="180" r="34" fill="#ffffff"/>
-      <path d="M318 146 A34 34 0 0 1 352 180 L322 180 Z" fill="#3fb6e0"/>
-      <path d="M326 170 H352 C353 178 352 186 348 192 H328 C324 186 324 178 326 170Z" fill="#022746"/>
-      <path d="M292 160 C298 152 306 148 316 147" fill="none" stroke="#cde8f1" stroke-width="5" stroke-linecap="round"/>
-    </g>
-    <g>
-      <rect x="430" y="96" width="176" height="64" rx="16" fill="#ffffff"/>
-      <circle cx="462" cy="128" r="16" fill="#3fb6e0"/>
-      <path d="M454 128 L460 134 L471 122" fill="none" stroke="#022746" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="486" y="124" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="15" fill="#022746">Entregado</text>
-      <text x="486" y="143" font-family="Inter, Arial, sans-serif" font-size="13" fill="#3d5566">a tiempo</text>
-    </g>
-    <g>
-      <rect x="34" y="40" width="190" height="58" rx="16" fill="#ffffff" opacity=".96"/>
-      <path d="M62 54 C52 54 46 62 46 70 C46 80 62 92 62 92 C62 92 78 80 78 70 C78 62 72 54 62 54Z" fill="#022746"/>
-      <circle cx="62" cy="70" r="6" fill="#cde8f1"/>
-      <text x="88" y="66" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="14" fill="#022746">Medellín</text>
-      <text x="88" y="84" font-family="Inter, Arial, sans-serif" font-size="13" fill="#3d5566">y Valle de Aburrá</text>
-    </g>
-  </g>
-</svg>
-</div>
-  </div>
-</header>
-
+      </ul></div></section>
 <div class="cifras" aria-label="Domifaster en cifras">
   <div class="wrap">
     <div><b>Turnos adaptables</b><span>Personal fijo que conoce su negocio y a sus clientes.</span></div>
@@ -450,54 +603,6 @@ button.btn{font-family:Inter,sans-serif}
     <div><b>Cobertura total</b><span>Medellín, área metropolitana y Oriente Antioqueño.</span></div>
   </div>
 </div>
-
-<section id="servicio">
-  <div class="wrap">
-    <div class="cab">
-      <span class="eti">Lo que asumimos por usted</span>
-      <h2>Le entregamos una operación lista y funcionando, no solo mensajeros</h2>
-      <p>No somos una plataforma de repartidores: somos su operador logístico de última milla y respondemos por cada entrega.</p>
-    </div>
-    <div class="rejilla">
-      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-gente"/></svg></div><h3>Mensajeros preparados</h3><p>Vinculados, capacitados y con experiencia, seleccionados por nosotros.</p></div>
-      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-coord"/></svg></div><h3>Coordinador asignado</h3><p>Un solo punto de contacto, con línea directa a su equipo.</p></div>
-      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-cambio"/></svg></div><h3>Reemplazos al instante</h3><p>Si alguien falta, cubrimos el turno sin frenar su operación.</p></div>
-      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-radar"/></svg></div><h3>Control de novedades</h3><p>Detectamos y resolvemos los imprevistos en ruta. Reacción inmediata.</p></div>
-      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-dinero"/></svg></div><h3>Recaudos con respaldo</h3><p>Liquidación ordenada del efectivo y respaldo ante faltantes.</p></div>
-      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-reporte"/></svg></div><h3>Reportes periódicos</h3><p>Entregas y novedades de su operación, con datos claros.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" aria-labelledby="t-cambio">
-  <div class="wrap">
-    <div class="cab centro">
-      <span class="eti">Lo que cambia al delegar</span>
-      <h2 id="t-cambio">Su tiempo vuelve a su negocio</h2>
-    </div>
-    <div class="vs">
-      <div class="tarj mal">
-        <h3>Operación propia</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-no"/></svg>Usted busca, selecciona y capacita a cada repartidor.</li>
-          <li><svg aria-hidden="true"><use href="#i-no"/></svg>Improvisa cuando alguien no llega o renuncia.</li>
-          <li><svg aria-hidden="true"><use href="#i-no"/></svg>Las novedades en ruta interrumpen su día.</li>
-          <li><svg aria-hidden="true"><use href="#i-no"/></svg>El riesgo laboral recae sobre su empresa.</li>
-        </ul>
-      </div>
-      <div class="tarj bien">
-        <h3>Con Domifaster</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Asumimos todo el proceso de personal.</li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Reemplazo cubierto en tiempo real.</li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Nuestro centro de control resuelve las novedades.</li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Dotación, maletas y credenciales incluidas.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="sectores">
   <div class="wrap">
     <div class="cab">
@@ -514,85 +619,8 @@ button.btn{font-family:Inter,sans-serif}
     </div>
   </div>
 </section>
-
-<section class="alt" id="como-funciona">
-  <div class="wrap">
-    <div class="cab">
-      <span class="eti">Cómo funciona</span>
-      <h2>Una operación a su medida, construida con datos reales</h2>
-      <p>Avanzamos por fases y cada decisión se toma con los resultados de su propia operación.</p>
-    </div>
-    <ol class="pasos">
-      <li class="paso"><span class="num">1</span><small>Primera semana</small><h3>Diagnóstico</h3><p>Acompañamos su operación actual para conocer volúmenes, horarios pico, zonas y puntos críticos.</p></li>
-      <li class="paso"><span class="num">2</span><small>2 a 4 semanas</small><h3>Prueba operativa</h3><p>Operamos con turnos definidos, medimos entregas y tiempos de servicio, y hacemos los ajustes necesarios.</p></li>
-      <li class="paso"><span class="num">3</span><small>Continua</small><h3>Operación regular</h3><p>Indicadores acordados, reportes periódicos y un coordinador que es su mano derecha en la operación.</p></li>
-      <li class="paso"><span class="num">4</span><small>Según volumen</small><h3>Optimización</h3><p>Ajustamos rutas, franjas y personal para que su operación gane en eficiencia a medida que crece.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="cita" aria-label="Nuestra forma de trabajar">
-  <div class="wrap">
-    <svg aria-hidden="true"><use href="#i-cita"/></svg>
-    <blockquote>Su cliente también es nuestro cliente.</blockquote>
-    <p>Por eso trabajamos con líderes de grupo y altos estándares de calidad en cada entrega.</p>
-  </div>
-</section>
-
-<section id="modalidades">
-  <div class="wrap">
-    <div class="cab centro">
-      <span class="eti">Modalidades de servicio</span>
-      <h2>Escuchamos a su negocio y diseñamos su operación</h2>
-      <p>La tarifa se define sobre su operación real: por hora, por turno, por entrega, por flete o mixta.</p>
-    </div>
-    <div class="modos">
-      <div class="tarj modo">
-        <span class="chip">Flexible</span>
-        <h3>Operación en crecimiento</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Perfil:</b> volumen variable, canal de domicilios en crecimiento.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Esquema:</b> turnos de 6 u 8 horas en sus franjas de más movimiento, ajustables cada semana.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Ideal para:</b> restaurantes, panaderías, farmacias, minimercados, comercio local y tiendas en línea que están empezando a crecer.</span></li>
-        </ul>
-      </div>
-      <div class="tarj modo dest">
-        <span class="chip">Dedicada</span>
-        <h3>Operación corporativa</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Perfil:</b> volumen sostenido y varios puntos o sedes.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Esquema:</b> equipo dedicado con turnos fijos, cobertura garantizada y coordinadores y supervisores que respaldan toda su operación.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Ideal para:</b> cadenas y restaurantes corporativos con servicios fijos, comercio electrónico, distribuidores y empresas de mensajería que se apoyan en nosotros.</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="express"><div class="ico"><svg aria-hidden="true"><use href="#i-rayo"/></svg></div><div><h3>Servicio express</h3><p>¿Un envío urgente? Lo recogemos y lo entregamos en cualquier punto de Medellín y el Área Metropolitana, <b>desde $30.000</b>.</p></div><a class="btn btn-h" href="https://wa.me/573001153309?text=Hola%20Domifaster%2C%20necesito%20un%20servicio%20express.%0ARecoger%20en%3A%20%0AEntregar%20en%3A%20%0AQu%C3%A9%20se%20env%C3%ADa%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir un express</a></div>
-  </div>
-</section>
-
-<!-- ACTIVAR cuando estén los logos y reseñas con permiso: quitar hidden -->
-<section class="alt" id="clientes" hidden>
-  <div class="wrap">
-    <div class="cab centro">
-      <span class="eti">Clientes que confían en nosotros</span>
-      <h2>Empresas que ya delegaron su logística</h2>
-    </div>
-    <div class="logos" aria-label="Espacios para logos de clientes">
-      <div class="logo-hueco">Logo del cliente</div>
-      <div class="logo-hueco">Logo del cliente</div>
-      <div class="logo-hueco">Logo del cliente</div>
-      <div class="logo-hueco">Logo del cliente</div>
-      <div class="logo-hueco">Logo del cliente</div>
-      <div class="logo-hueco">Logo del cliente</div>
-    </div>
-    <div class="resenas">
-      <div class="resena"><svg aria-hidden="true"><use href="#i-cita"/></svg><p>Espacio para la reseña de un cliente, con sus propias palabras.</p><b>Nombre, cargo y empresa</b></div>
-      <div class="resena"><svg aria-hidden="true"><use href="#i-cita"/></svg><p>Espacio para la reseña de un cliente, con sus propias palabras.</p><b>Nombre, cargo y empresa</b></div>
-    </div>
-    <p class="porhacer">Por completar: logos y reseñas solo de clientes que den su permiso.</p>
-  </div>
-</section>
-
+</div></dialog>
+<dialog class="ficha" id="f-tecnologia" aria-label="Tecnología"><div class="asa"><b>Tecnología</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
 <section class="app" id="tecnologia">
   <div class="wrap">
     <div>
@@ -648,56 +676,110 @@ button.btn{font-family:Inter,sans-serif}
 <p class="ilustra">Imagen ilustrativa</p></div>
   </div>
 </section>
-
-<section class="trabaja" id="trabaja">
+</div></dialog>
+<dialog class="ficha" id="f-modalidades" aria-label="Modalidades de servicio"><div class="asa"><b>Modalidades de servicio</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<section id="modalidades">
   <div class="wrap">
-    <div>
-      <div class="cab">
-        <span class="eti">Trabaje con nosotros</span>
-        <h2>Crezca con una empresa formal</h2>
-        <p>Súmese a nuestro equipo de mensajeros y líderes de grupo: vinculación con Domifaster, capacitación y turnos estables para quien es puntual y quiere crecer.</p>
-      </div>
-      <ul class="req">
-        <li>Moto propia</li><li>Celular con datos</li><li>Medellín y Área Metropolitana</li><li>Excelente actitud</li><li>Buena presentación personal</li><li>Diligencia y gestión en cada entrega</li>
-      </ul>
-      <a class="btn btn-h" href="https://wa.me/573001153309?text=Hola%20Domifaster%2C%20quiero%20trabajar%20como%20mensajero"><svg aria-hidden="true"><use href="#i-wa"/></svg>Postularme por WhatsApp</a>
+    <div class="cab centro">
+      <span class="eti">Modalidades de servicio</span>
+      <h2>Escuchamos a su negocio y diseñamos su operación</h2>
+      <p>La tarifa se define sobre su operación real: por hora, por turno, por entrega, por flete o mixta.</p>
     </div>
-    <form class="fcard" id="f-mensajero" novalidate>
-      <h3>Formulario de postulación</h3>
-      <p class="ayuda">Le toma unos dos minutos. Solo pedimos lo necesario para conocerle.</p>
-      <div class="campos">
-        <div class="campo ancho"><label for="m-nombre">Nombre completo</label><input id="m-nombre" autocomplete="name" required></div>
-        <div class="campo"><label for="m-cel">Celular o WhatsApp</label><input id="m-cel" type="tel" inputmode="tel" autocomplete="tel" required></div>
-        <div class="campo"><label for="m-municipio">Municipio donde vive</label>
-          <select id="m-municipio"><option>Medellín</option><option>Bello</option><option>Itagüí</option><option>Envigado</option><option>Sabaneta</option><option>La Estrella</option><option>Caldas</option><option>Copacabana</option><option>Girardota</option><option>Otro</option></select></div>
-        <div class="campo ancho"><label for="m-barrio">Barrio</label><input id="m-barrio" required></div>
-        <div class="campo ancho"><span id="m-moto-t">¿Tiene moto propia?</span>
-          <div class="opciones" role="radiogroup" aria-labelledby="m-moto-t"><label><input type="radio" name="moto" id="m-moto-si" value="Sí">Sí</label><label><input type="radio" name="moto" id="m-moto-no" value="No">No</label></div></div>
-        <div class="campo ancho"><span id="m-lic-t">¿Licencia de conducción, SOAT y técnico-mecánica al día?</span>
-          <div class="opciones" role="radiogroup" aria-labelledby="m-lic-t"><label><input type="radio" name="papeles" id="m-pap-si" value="Sí">Sí</label><label><input type="radio" name="papeles" id="m-pap-no" value="No o en trámite">No o en trámite</label></div></div>
-        <div class="campo ancho"><span id="m-dispo-t">Disponibilidad</span>
-          <div class="opciones" role="group" aria-labelledby="m-dispo-t"><label><input type="checkbox" id="m-d-man" value="Mañana">Mañana</label><label><input type="checkbox" id="m-d-tar" value="Tarde">Tarde</label><label><input type="checkbox" id="m-d-noc" value="Noche">Noche</label><label><input type="checkbox" id="m-d-sem" value="Solo entre semana">Solo entre semana</label><label><input type="checkbox" id="m-d-fin" value="Fines de semana y festivos">Fines de semana y festivos</label><label><input type="checkbox" id="m-d-com" value="Disponibilidad completa">Disponibilidad completa</label></div></div>
-        <div class="campo ancho"><label for="m-exp">Experiencia como mensajero</label>
-          <select id="m-exp"><option>Sin experiencia</option><option>Menos de 1 año</option><option>De 1 a 3 años</option><option>Más de 3 años</option></select></div>
-        <div class="campo ancho"><label for="m-sectores">¿En qué sectores o zonas ha trabajado como mensajero? (opcional)</label><input id="m-sectores" maxlength="120"></div>
-        <div class="campo ancho"><span id="m-edad-t">¿Es mayor de 18 años?</span>
-          <div class="opciones" role="radiogroup" aria-labelledby="m-edad-t"><label><input type="radio" name="edad" value="Sí">Sí</label><label><input type="radio" name="edad" value="No">No</label></div></div>
-        <div class="campo ancho"><span id="m-doc-t">¿Tiene documento vigente para trabajar en Colombia? (cédula, cédula de extranjería o PPT)</span>
-          <div class="opciones" role="radiogroup" aria-labelledby="m-doc-t"><label><input type="radio" name="docu" value="Sí">Sí</label><label><input type="radio" name="docu" value="No o en trámite">No o en trámite</label></div></div>
-        <div class="campo ancho"><label for="m-nota">¿Algo más que quiera contarnos? (opcional)</label><textarea id="m-nota" maxlength="500"></textarea></div>
-        <p class="aviso">Domifaster S.A.S. (NIT 901.620.688-5) usará estos datos solo para evaluar su postulación y contactarle sobre vacantes. Usted puede conocer, actualizar, corregir o pedir que borremos sus datos escribiendo a domifaster.27@gmail.com. Lea nuestra <a href="#datos">política de tratamiento de datos</a>.</p>
-        <label class="autoriza"><input type="checkbox" id="m-auth" required><span>Autorizo a Domifaster S.A.S. a tratar mis datos personales para este fin, según la Ley 1581 de 2012.</span></label>
-        <div class="acciones">
-          <p class="ayuda" style="width:100%">Si su perfil encaja, lo citamos a una entrevista personal.</p>
-          <button class="btn btn-w" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar postulación por WhatsApp</button><input type="text" name="sitio" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
-        </div>
-        <p class="estado" id="m-estado" role="status"></p>
+    <div class="modos">
+      <div class="tarj modo">
+        <span class="chip">Flexible</span>
+        <h3>Operación en crecimiento</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Perfil:</b> volumen variable, canal de domicilios en crecimiento.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Esquema:</b> turnos de 6 u 8 horas en sus franjas de más movimiento, ajustables cada semana.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Ideal para:</b> restaurantes, panaderías, farmacias, minimercados, comercio local y tiendas en línea que están empezando a crecer.</span></li>
+        </ul>
       </div>
-    </form>
+      <div class="tarj modo dest">
+        <span class="chip">Dedicada</span>
+        <h3>Operación corporativa</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Perfil:</b> volumen sostenido y varios puntos o sedes.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Esquema:</b> equipo dedicado con turnos fijos, cobertura garantizada y coordinadores y supervisores que respaldan toda su operación.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Ideal para:</b> cadenas y restaurantes corporativos con servicios fijos, comercio electrónico, distribuidores y empresas de mensajería que se apoyan en nosotros.</span></li>
+        </ul>
+      </div>
+    </div>
+    
   </div>
 </section>
-
-<section class="cotiza" id="cotizar">
+</div></dialog>
+<dialog class="ficha" id="f-cambio" aria-label="Lo que cambia al delegar"><div class="asa"><b>Lo que cambia al delegar</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<section class="alt" aria-labelledby="t-cambio">
+  <div class="wrap">
+    <div class="cab centro">
+      <span class="eti">Lo que cambia al delegar</span>
+      <h2 id="t-cambio">Su tiempo vuelve a su negocio</h2>
+    </div>
+    <div class="vs">
+      <div class="tarj mal">
+        <h3>Operación propia</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-no"/></svg>Usted busca, selecciona y capacita a cada repartidor.</li>
+          <li><svg aria-hidden="true"><use href="#i-no"/></svg>Improvisa cuando alguien no llega o renuncia.</li>
+          <li><svg aria-hidden="true"><use href="#i-no"/></svg>Las novedades en ruta interrumpen su día.</li>
+          <li><svg aria-hidden="true"><use href="#i-no"/></svg>El riesgo laboral recae sobre su empresa.</li>
+        </ul>
+      </div>
+      <div class="tarj bien">
+        <h3>Con Domifaster</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Asumimos todo el proceso de personal.</li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Reemplazo cubierto en tiempo real.</li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Nuestro centro de control resuelve las novedades.</li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Dotación, maletas y credenciales incluidas.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</div></dialog>
+<dialog class="ficha" id="f-servicio" aria-label="Lo que asumimos por usted"><div class="asa"><b>Lo que asumimos por usted</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<section id="servicio">
+  <div class="wrap">
+    <div class="cab">
+      <span class="eti">Lo que asumimos por usted</span>
+      <h2>Le entregamos una operación lista y funcionando, no solo mensajeros</h2>
+      <p>No somos una plataforma de repartidores: somos su operador logístico de última milla y respondemos por cada entrega.</p>
+    </div>
+    <div class="rejilla">
+      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-gente"/></svg></div><h3>Mensajeros preparados</h3><p>Vinculados, capacitados y con experiencia, seleccionados por nosotros.</p></div>
+      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-coord"/></svg></div><h3>Coordinador asignado</h3><p>Un solo punto de contacto, con línea directa a su equipo.</p></div>
+      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-cambio"/></svg></div><h3>Reemplazos al instante</h3><p>Si alguien falta, cubrimos el turno sin frenar su operación.</p></div>
+      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-radar"/></svg></div><h3>Control de novedades</h3><p>Detectamos y resolvemos los imprevistos en ruta. Reacción inmediata.</p></div>
+      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-dinero"/></svg></div><h3>Recaudos con respaldo</h3><p>Liquidación ordenada del efectivo y respaldo ante faltantes.</p></div>
+      <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-reporte"/></svg></div><h3>Reportes periódicos</h3><p>Entregas y novedades de su operación, con datos claros.</p></div>
+    </div>
+  </div>
+</section>
+</div></dialog>
+<dialog class="ficha" id="f-como-funciona" aria-label="Cómo funciona"><div class="asa"><b>Cómo funciona</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<section class="alt" id="como-funciona">
+  <div class="wrap">
+    <div class="cab">
+      <span class="eti">Cómo funciona</span>
+      <h2>Una operación a su medida, construida con datos reales</h2>
+      <p>Avanzamos por fases y cada decisión se toma con los resultados de su propia operación.</p>
+    </div>
+    <ol class="pasos">
+      <li class="paso"><span class="num">1</span><small>Primera semana</small><h3>Diagnóstico</h3><p>Acompañamos su operación actual para conocer volúmenes, horarios pico, zonas y puntos críticos.</p></li>
+      <li class="paso"><span class="num">2</span><small>2 a 4 semanas</small><h3>Prueba operativa</h3><p>Operamos con turnos definidos, medimos entregas y tiempos de servicio, y hacemos los ajustes necesarios.</p></li>
+      <li class="paso"><span class="num">3</span><small>Continua</small><h3>Operación regular</h3><p>Indicadores acordados, reportes periódicos y un coordinador que es su mano derecha en la operación.</p></li>
+      <li class="paso"><span class="num">4</span><small>Según volumen</small><h3>Optimización</h3><p>Ajustamos rutas, franjas y personal para que su operación gane en eficiencia a medida que crece.</p></li>
+    </ol>
+  </div>
+</section>
+</div></dialog>
+<dialog class="ficha" id="f-express" aria-label="Servicio express"><div class="asa"><b>Servicio express</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<section><div class="wrap"><div class="express"><div class="ico"><svg aria-hidden="true"><use href="#i-rayo"/></svg></div><div><h3>Servicio express</h3><p>¿Un envío urgente? Lo recogemos y lo entregamos en cualquier punto de Medellín y el Área Metropolitana, <b>desde $30.000</b>.</p></div><a class="btn btn-h" href="https://wa.me/573001153309?text=Hola%20Domifaster%2C%20necesito%20un%20servicio%20express.%0ARecoger%20en%3A%20%0AEntregar%20en%3A%20%0AQu%C3%A9%20se%20env%C3%ADa%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir un express</a></div></div></section>
+</div></dialog>
+<dialog class="ficha" id="f-cotizar" aria-label="Cotizador"><div class="asa"><b>Cotizador</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<div id="tira"><span>Su cotización, desde</span><b id="tira-v"></b><span id="tira-s"></span></div><section class="cotiza" id="cotizar">
   <div class="wrap">
     <div class="cab">
       <span class="eti">Cotizador</span>
@@ -752,7 +834,57 @@ button.btn{font-family:Inter,sans-serif}
     </aside>
   </div>
 </section>
-
+</div></dialog>
+<dialog class="ficha" id="f-trabaja" aria-label="Trabaje con nosotros"><div class="asa"><b>Trabaje con nosotros</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<section class="trabaja" id="trabaja">
+  <div class="wrap">
+    <div>
+      <div class="cab">
+        <span class="eti">Trabaje con nosotros</span>
+        <h2>Crezca con una empresa formal</h2>
+        <p>Súmese a nuestro equipo de mensajeros y líderes de grupo: vinculación con Domifaster, capacitación y turnos estables para quien es puntual y quiere crecer.</p>
+      </div>
+      <ul class="req">
+        <li>Moto propia</li><li>Celular con datos</li><li>Medellín y Área Metropolitana</li><li>Excelente actitud</li><li>Buena presentación personal</li><li>Diligencia y gestión en cada entrega</li>
+      </ul>
+      <a class="btn btn-h" href="https://wa.me/573001153309?text=Hola%20Domifaster%2C%20quiero%20trabajar%20como%20mensajero"><svg aria-hidden="true"><use href="#i-wa"/></svg>Postularme por WhatsApp</a>
+    </div>
+    <form class="fcard" id="f-mensajero" novalidate>
+      <h3>Formulario de postulación</h3>
+      <p class="ayuda">Le toma unos dos minutos. Solo pedimos lo necesario para conocerle.</p>
+      <div class="campos">
+        <div class="campo ancho"><label for="m-nombre">Nombre completo</label><input id="m-nombre" autocomplete="name" required></div>
+        <div class="campo"><label for="m-cel">Celular o WhatsApp</label><input id="m-cel" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        <div class="campo"><label for="m-municipio">Municipio donde vive</label>
+          <select id="m-municipio"><option>Medellín</option><option>Bello</option><option>Itagüí</option><option>Envigado</option><option>Sabaneta</option><option>La Estrella</option><option>Caldas</option><option>Copacabana</option><option>Girardota</option><option>Otro</option></select></div>
+        <div class="campo ancho"><label for="m-barrio">Barrio</label><input id="m-barrio" required></div>
+        <div class="campo ancho"><span id="m-moto-t">¿Tiene moto propia?</span>
+          <div class="opciones" role="radiogroup" aria-labelledby="m-moto-t"><label><input type="radio" name="moto" id="m-moto-si" value="Sí">Sí</label><label><input type="radio" name="moto" id="m-moto-no" value="No">No</label></div></div>
+        <div class="campo ancho"><span id="m-lic-t">¿Licencia de conducción, SOAT y técnico-mecánica al día?</span>
+          <div class="opciones" role="radiogroup" aria-labelledby="m-lic-t"><label><input type="radio" name="papeles" id="m-pap-si" value="Sí">Sí</label><label><input type="radio" name="papeles" id="m-pap-no" value="No o en trámite">No o en trámite</label></div></div>
+        <div class="campo ancho"><span id="m-dispo-t">Disponibilidad</span>
+          <div class="opciones" role="group" aria-labelledby="m-dispo-t"><label><input type="checkbox" id="m-d-man" value="Mañana">Mañana</label><label><input type="checkbox" id="m-d-tar" value="Tarde">Tarde</label><label><input type="checkbox" id="m-d-noc" value="Noche">Noche</label><label><input type="checkbox" id="m-d-sem" value="Solo entre semana">Solo entre semana</label><label><input type="checkbox" id="m-d-fin" value="Fines de semana y festivos">Fines de semana y festivos</label><label><input type="checkbox" id="m-d-com" value="Disponibilidad completa">Disponibilidad completa</label></div></div>
+        <div class="campo ancho"><label for="m-exp">Experiencia como mensajero</label>
+          <select id="m-exp"><option>Sin experiencia</option><option>Menos de 1 año</option><option>De 1 a 3 años</option><option>Más de 3 años</option></select></div>
+        <div class="campo ancho"><label for="m-sectores">¿En qué sectores o zonas ha trabajado como mensajero? (opcional)</label><input id="m-sectores" maxlength="120"></div>
+        <div class="campo ancho"><span id="m-edad-t">¿Es mayor de 18 años?</span>
+          <div class="opciones" role="radiogroup" aria-labelledby="m-edad-t"><label><input type="radio" name="edad" value="Sí">Sí</label><label><input type="radio" name="edad" value="No">No</label></div></div>
+        <div class="campo ancho"><span id="m-doc-t">¿Tiene documento vigente para trabajar en Colombia? (cédula, cédula de extranjería o PPT)</span>
+          <div class="opciones" role="radiogroup" aria-labelledby="m-doc-t"><label><input type="radio" name="docu" value="Sí">Sí</label><label><input type="radio" name="docu" value="No o en trámite">No o en trámite</label></div></div>
+        <div class="campo ancho"><label for="m-nota">¿Algo más que quiera contarnos? (opcional)</label><textarea id="m-nota" maxlength="500"></textarea></div>
+        <p class="aviso">Domifaster S.A.S. (NIT 901.620.688-5) usará estos datos solo para evaluar su postulación y contactarle sobre vacantes. Usted puede conocer, actualizar, corregir o pedir que borremos sus datos escribiendo a domifaster.27@gmail.com. Lea nuestra <a href="#datos">política de tratamiento de datos</a>.</p>
+        <label class="autoriza"><input type="checkbox" id="m-auth" required><span>Autorizo a Domifaster S.A.S. a tratar mis datos personales para este fin, según la Ley 1581 de 2012.</span></label>
+        <div class="acciones">
+          <p class="ayuda" style="width:100%">Si su perfil encaja, lo citamos a una entrevista personal.</p>
+          <button class="btn btn-w" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar postulación por WhatsApp</button><input type="text" name="sitio" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <p class="estado" id="m-estado" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+</div></dialog>
+<dialog class="ficha" id="f-contacto" aria-label="Hablemos"><div class="asa"><b>Hablemos</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
 <section class="contacto" id="contacto">
   <div class="wrap">
     <div>
@@ -770,7 +902,8 @@ button.btn{font-family:Inter,sans-serif}
     <div class="logo-grande"><img loading="lazy" src="img/logo-grande.jpg" alt="Logo de Domifaster, mensajería profesional" width="480" height="458"></div>
   </div>
 </section>
-
+</div></dialog>
+<dialog class="ficha" id="f-datos" aria-label="Política de datos"><div class="asa"><b>Política de datos</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
 <section class="politica" id="datos" aria-labelledby="t-datos">
   <div class="wrap">
     <div class="cab"><span class="eti">Legal</span><h2 id="t-datos">Política de tratamiento de datos personales</h2><p>Domifaster S.A.S. cumple la Ley 1581 de 2012 y el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015).</p></div>
@@ -781,17 +914,39 @@ button.btn{font-family:Inter,sans-serif}
     <details><summary>Vigencia</summary><p>Esta política rige desde el 18 de diciembre de 2026. Los datos se conservan mientras dure la finalidad para la que fueron recogidos y los plazos que exija la ley.</p></details>
   </div>
 </section>
-
-
+</div></dialog>
+<!-- EN PAUSA hasta tener el permiso de cada cliente
+<section class="alt" id="clientes" hidden>
+  <div class="wrap">
+    <div class="cab centro">
+      <span class="eti">Clientes que confían en nosotros</span>
+      <h2>Empresas que ya delegaron su logística</h2>
+    </div>
+    <div class="logos" aria-label="Espacios para logos de clientes">
+      <div class="logo-hueco">Logo del cliente</div>
+      <div class="logo-hueco">Logo del cliente</div>
+      <div class="logo-hueco">Logo del cliente</div>
+      <div class="logo-hueco">Logo del cliente</div>
+      <div class="logo-hueco">Logo del cliente</div>
+      <div class="logo-hueco">Logo del cliente</div>
+    </div>
+    <div class="resenas">
+      <div class="resena"><svg aria-hidden="true"><use href="#i-cita"/></svg><p>Espacio para la reseña de un cliente, con sus propias palabras.</p><b>Nombre, cargo y empresa</b></div>
+      <div class="resena"><svg aria-hidden="true"><use href="#i-cita"/></svg><p>Espacio para la reseña de un cliente, con sus propias palabras.</p><b>Nombre, cargo y empresa</b></div>
+    </div>
+    <p class="porhacer">Por completar: logos y reseñas solo de clientes que den su permiso.</p>
+  </div>
+</section>
+-->
 <footer>
   <div class="wrap">
     <div><b>Domifaster S.A.S.</b><p>NIT 901.620.688-5<br>Medellín, Antioquia, Colombia</p><p class="lema" style="margin-top:12px">Su crecimiento, nuestra logística.</p><p style="margin-top:6px">Somos expertos en mensajería urbana.</p></div>
     <div><b>Servicios</b><p>Mensajería y domicilios para empresas<br>Operador logístico de última milla<br>Mensajeros por hora y por turno<br>Rutas de entrega por flete<br>Paqueteo y e-commerce<br>Recaudo y control de novedades<br>Servicio express</p></div>
     <div><b>Legal</b><p><a href="#datos">Política de tratamiento de datos</a><br>Ley 1581 de 2012</p></div>
   </div>
+<div class="wrap pie2"><div><b>Movimiento</b><p>Si su celular pide menos movimiento, la página se queda quieta sola.</p><button id="modo" type="button">Ver sin movimiento</button></div></div>
 </footer>
 
-<a class="wa" id="wa-flot" href="https://wa.me/573001153309" aria-label="Escribir a Domifaster por WhatsApp" style="color:#fff"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 <script>
 {
 /* Tarifas mínimas confirmadas por Domifaster (17 dic 2026) */
@@ -956,5 +1111,6 @@ const cargarPanel = () => {};
   addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 }
 </script>
+<script src="viaje/motor.js"></script><script src="viaje/mapa.js"></script><script src="viaje/mundo.js"></script><script src="viaje/personas.js"></script><script src="viaje/escena.js"></script><script src="viaje/sets.js"></script><script src="viaje/viaje.js"></script>
 </body>
 </html>
