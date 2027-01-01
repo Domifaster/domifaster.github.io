@@ -47,6 +47,12 @@ class Pieza{
     for(let j=0;j<an.length-1;j++)for(let i=0;i<n;i++){const s=[q(j,i),q(j,i+1),q(j+1,i+1),q(j+1,i)],c=typeof k==='function'?k(j):k;for(const t of[0,1,2,0,2,3])this.v(s[t][0],s[t][1],c,e)}}
   // esfera a la que se le quitan las celdas que no pasan la prueba
   casco(c,R,k,na,nb,ok,e=0){for(let i=0;i<na;i++)for(let j=0;j<nb;j++){const a=(i+.5)/na*Math.PI*2-Math.PI,b=(j+.5)/nb*Math.PI-Math.PI/2;if(!ok(a,b))continue;const w=Math.PI*2/na,h=Math.PI/nb;this.bola(c,R,k,1,1,e,[a-w/2,a+w/2],[b-h/2,b+h/2])}}
+  // superficie libre: f(s,t) da el punto; la normal sale de la propia forma
+  malla(f,nu,nv,k,e=0,s0=0,s1=1,t0=0,t1=1){const h=1e-3,q=(i,j)=>{const s=s0+(s1-s0)*i/nu,t=t0+(t1-t0)*j/nv,a=f(s,t),b=f(s+(i<nu?h:-h),t),c=f(s,t+(j<nv?h:-h));return[a,uni(cruz(resta(b,a),resta(c,a))),typeof k==='function'?k(a,s,t):k]},G=[];for(let i=0;i<=nu;i++){G.push([]);for(let j=0;j<=nv;j++)G[i].push(q(i,j))}
+    for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const S=[G[i][j],G[i+1][j],G[i+1][j+1],G[i][j+1]],r=S.find(x=>x[1][0]||x[1][1]||x[1][2])[1];for(const l of[0,1,2,0,2,3]){let n=S[l][1];if(n[0]*r[0]+n[1]*r[1]+n[2]*r[2]<-.2)n=n.map(v=>-v);this.v(S[l][0],n,S[l][2],e)}}}
+  // tira que sigue un camino: pelo, cejas, labios, dedos. o: centro del que se aleja la cara plana
+  tira(P,o,an,gr,k,n=6,e=0){const m=P.length,A=P.map((p,i)=>{const T=uni(resta(P[Math.min(m-1,i+1)],P[Math.max(0,i-1)]));let N=resta(p,o);const d=N[0]*T[0]+N[1]*T[1]+N[2]*T[2];N=uni([N[0]-T[0]*d,N[1]-T[1]*d,N[2]-T[2]*d]);const w=cruz(T,N),t=i/(m-1),a=Math.max(typeof an==='function'?an(t):an,1e-4),g=Math.max(typeof gr==='function'?gr(t):gr,1e-4),R=[];for(let j=0;j<=n;j++){const c=Math.cos(j/n*Math.PI*2),s=Math.sin(j/n*Math.PI*2);R.push([[0,1,2].map(l=>p[l]+w[l]*c*a+N[l]*s*g),uni([0,1,2].map(l=>w[l]*c/a+N[l]*s/g))])}return[R,typeof k==='function'?k(t):k]});
+    for(let i=0;i<m-1;i++)for(let j=0;j<n;j++){const S=[[A[i][0][j],A[i][1]],[A[i][0][j+1],A[i][1]],[A[i+1][0][j+1],A[i+1][1]],[A[i+1][0][j],A[i+1][1]]];for(const l of[0,1,2,0,2,3])this.v(S[l][0][0],S[l][0][1],S[l][1],e)}}
   disco(x,y,z,rx,rz,k,n=20){for(let i=0;i<n;i++){const a=i/n*Math.PI*2,b=(i+1)/n*Math.PI*2,u=[0,1,0];this.v([x,y,z],u,k);this.v([x+rx*Math.cos(a),y,z+rz*Math.sin(a)],u,[0,0,0]);this.v([x+rx*Math.cos(b),y,z+rz*Math.sin(b)],u,[0,0,0])}}
 }
 
@@ -65,6 +71,9 @@ void main(){
  if(foco.w>0.){vec3 f=foco.xyz-vp;float q=length(f);c+=b*vec3(1.,.72,.42)*foco.w*max(0.,1.-q/8.5)*(.35+.65*max(dot(N,f/q),0.));}
  c+=brillo*sol*pow(max(dot(N,normalize(L+D)),0.),40.)*.5;
  c+=brillo*cielo*pow(1.-max(dot(N,D),0.),3.)*.22;
+ if(ve>4.5&&ve<5.5){float f=1.-max(dot(N,D),0.);c+=b*vec3(.10,.05,.03)+b*vec3(.55,.22,.12)*f*f*.6;}
+ if(ve>5.5&&ve<6.5){float s=max(dot(N,normalize(L+D)),0.);c+=(b+.10)*cielo*(pow(s,18.)*.8+pow(1.-max(dot(N,D),0.),3.)*.35);}
+ if(ve>6.5&&ve<7.5){c=b*(.62+.38*length(cielo));c+=pow(max(dot(N,normalize(L+D*1.4)),0.),60.)*.8;}
  if(ve>0.&&ve<=1.)c=mix(c,vec3(1.,.8,.47),ve*noche);
  if(ve>1.5&&ve<3.)c=mix(c,b*1.25,.75);
  c=mix(c,niebla,1.-exp(-dist*dens));

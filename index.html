@@ -481,6 +481,18 @@ footer{position:relative;z-index:10;scroll-snap-align:end}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:nth-child(2){grid-row:span 2}footer .pie2{grid-template-columns:minmax(0,1fr)!important}footer{padding-bottom:86px}}
 @media(max-width:370px){.guia span{font-size:14px}}
 @media(max-height:480px){#viaje .elige{gap:6px}#viaje .guia{margin-top:0}}
+/* alerta, identificación y sonido */
+#rojo{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;box-shadow:inset 0 0 70px 10px rgba(224,38,52,.75)}
+#viaje .abre.alerta{display:flex;align-items:center;gap:10px;background:#d3202f;color:#fff;box-shadow:0 0 0 2px #ff9aa2,0 8px 26px rgba(120,0,14,.5)}
+#viaje .abre.alerta small{color:#ffe3e5}#viaje .abre.alerta i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#d3202f;font:800 21px/1 Montserrat,sans-serif;animation:late 1s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.16)}}@media(prefers-reduced-motion:reduce){#viaje .abre.alerta i{animation:none}}
+#viaje .abre.carne{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:12px;border-top:9px solid var(--ac);background:#fff}
+#viaje .abre.carne img{width:46px;height:46px;border-radius:9px;background:#e3f2f8;padding:3px;box-sizing:border-box}#viaje .abre.carne b{font-size:15px}#viaje .abre.carne em{display:block;height:4px;border-radius:2px;background:#c3dbe6;margin-top:4px;width:86px}#viaje .abre.carne em+em{width:58px}
+#sonido{position:fixed;z-index:6;right:12px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px);display:flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;padding:0 10px;border:0;border-radius:22px;background:rgba(2,39,70,.86);color:#fff;font:600 14px Inter,sans-serif;box-shadow:0 4px 14px rgba(0,16,32,.3),0 0 0 1px rgba(205,232,241,.35);cursor:pointer}
+#viaje #sonido{color:#fff}#viaje #sonido[aria-pressed=true]{color:var(--pet)}#sonido svg{width:23px;height:23px}#sonido span{display:none}.primera-parada #sonido span{display:inline}.primera-parada #sonido{padding:0 15px 0 11px}
+#sonido .si{display:none}#sonido[aria-pressed=true]{background:var(--ac);color:var(--pet)}#sonido[aria-pressed=true] .si{display:inline}#sonido[aria-pressed=true] .no{display:none}
+@media(min-width:800px) and (min-aspect-ratio:1/1){#sonido{right:28px;bottom:20px}#viaje #equipo .copia p{max-width:340px}}
+.quieto #sonido{display:none}
 /* ---------- fichas ---------- */
 dialog.ficha{border:0;padding:0;margin:auto;width:min(1080px,94vw);max-width:none;max-height:88vh;background:var(--bg);color:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 30px 90px rgba(0,12,26,.5)}
 dialog.ficha[open]{display:grid;grid-template-rows:auto minmax(0,1fr);animation:sube .28s cubic-bezier(.2,.8,.3,1)}
@@ -553,25 +565,28 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
 
 <div id="viaje">
 <canvas id="escena" role="img" aria-label="Animación: un mensajero de Domifaster recibe un pedido, cruza el trancón y las montañas, resuelve una llanta chuzada, lo entrega a una clienta feliz, liquida con despacho y recibe a una compañera nueva"></canvas>
-<div id="nube"></div><div id="cortina"></div>
+<div id="nube"></div><div id="rojo"></div><div id="cortina"></div>
 <div id="rotulos" aria-hidden="true"></div>
 <div id="tel" aria-hidden="true"><i class="ar"><img src="viaje/logo-claro.png" alt="">Su operación hoy<b>En vivo</b></i><i class="ab"><span class="cu"><span><b>8</b>en turno</span><span><b>124</b>entregas hoy</span></span><span class="ps"><span>Recogido</span><span>En ruta</span><span>Entregado</span></span><span class="ba" style="display:block"><u></u></span></i></div>
 <div aria-hidden="true">
 <div class="abre pe" data-i="0" data-n="cocina" data-a="0" data-b=".40"><small>Pedido nuevo</small><b data-que="0"></b></div>
 <div class="abre dias" data-i="3" data-n="men" data-a=".34" data-b=".90"><small>Ejemplo: los pedidos de un restaurante</small><div class="dia"><i style="height:18%"></i><i class="p" style="height:88%"></i><i class="p" style="height:100%"></i><i style="height:30%"></i><i style="height:22%"></i><i class="p" style="height:80%"></i><i class="p" style="height:94%"></i><i style="height:26%"></i></div><div class="horas"><span>Almuerzo</span><span>Noche</span></div>A esas horas hay más mensajeros.</div>
-<div class="abre" data-i="5" data-n="men" data-a=".225" data-b=".31">Se chuzó la llanta.</div>
-<div class="abre pe" data-i="5" data-n="men" data-a=".33" data-b=".45"><small>Coordinador</small>Tranquilo, ya va el relevo.</div>
-<div class="abre az iz" data-i="5" data-n="rel" data-a=".53" data-b=".68">Siga usted en mi moto.</div>
-<div class="abre" data-i="5" data-n="men" data-a=".73" data-b=".92">¡Gracias! El pedido sigue.</div>
-<div class="abre" data-i="6" data-n="men" data-a=".21" data-b=".33">Buenas noches, ya estoy en portería.</div>
-<div class="abre az" data-i="6" data-n="cli" data-a=".355" data-b=".48"><small style="color:#022746">Clienta</small>¡Ya abro la puerta!</div>
-<div class="abre pe" data-i="6" data-n="cel" data-a=".53" data-b=".78"><small>Celador</small>Siga, bien pueda.</div>
+<div class="abre" data-i="5" data-n="men" data-a=".245" data-b=".325">¡Uy, se chuzó la llanta!</div>
+<div class="abre alerta" data-s="alerta" data-i="5" data-n="men" data-a=".355" data-b=".455"><i>!</i><span><small>Alerta en la app</small><b>Llanta chuzada</b></span></div>
+<div class="abre pe" data-s="aviso" data-i="5" data-n="men" data-a=".475" data-b=".565"><small>Coordinador</small>Tranquilo, ya va el reemplazo.</div>
+<div class="abre az iz" data-i="5" data-n="rel" data-a=".595" data-b=".665">Listo, páseme el pedido.</div>
+<div class="abre" data-i="5" data-n="men" data-a=".695" data-b=".775">¡Gracias! Siga usted con la ruta.</div>
+<div class="abre az" data-s="listo" data-i="5" data-n="rel" data-a=".80" data-b=".93">¡Va el pedido!</div>
+<div class="abre" data-i="6" data-n="men" data-a=".185" data-b=".275"><small>Mensajero</small>Buenas noches. Domicilio para el apartamento 502.</div>
+<div class="abre pe" data-i="6" data-n="cel" data-a=".30" data-b=".375"><small>Celador</small>¿Me muestra su identificación?</div>
+<div class="abre carne" data-s="listo" data-i="6" data-n="car" data-a=".405" data-b=".53"><img src="viaje/logo.png" alt=""><span><b>DOMIFASTER</b><small>Mensajero identificado</small><em></em><em></em></span></div>
+<div class="abre pe" data-s="puerta" data-i="6" data-n="cel" data-a=".56" data-b=".775"><small>Celador</small>¡Ah, es de Domifaster! Bien pueda, siga.</div>
 <div class="fase"><i>1</i>Diagnóstico</div><div class="fase"><i>2</i>Prueba</div><div class="fase"><i>3</i>Operación</div><div class="fase"><i>4</i>Optimización</div>
-<div class="abre az" data-i="8" data-n="cli" data-a=".625" data-b=".77" data-que="1"></div>
-<div class="abre pe iz" data-i="8" data-n="men" data-a=".795" data-b=".95"><span class="chulo"><svg viewBox="0 0 12 12" fill="none" stroke="#022746" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 5 9l5-6"/></svg></span>Entregado</div>
-<div class="abre iz" data-i="9" data-n="des" data-a=".43" data-b=".62"><small>Despacho</small>Todo cuadrado. ¡Buen turno!</div>
+<div class="abre az" data-i="8" data-n="cli" data-s="alegria" data-a=".625" data-b=".77" data-que="1"></div>
+<div class="abre pe iz" data-s="listo" data-i="8" data-n="men" data-a=".795" data-b=".95"><span class="chulo"><svg viewBox="0 0 12 12" fill="none" stroke="#022746" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 5 9l5-6"/></svg></span>Entregado</div>
+<div class="abre iz" data-s="caja" data-i="9" data-n="des" data-a=".43" data-b=".62"><small>Despacho</small>Todo cuadrado. ¡Buen turno!</div>
 <div class="abre pe" data-i="9" data-n="rut" data-a=".78" data-b=".95"><small>Rutas</small>Mañana le tengo otra.</div>
-<div class="abre az" data-i="10" data-n="men" data-a=".42" data-b=".90">¡Bienvenida al equipo!</div>
+<div class="abre az iz" data-i="10" data-s="alegria" data-n="men" data-a=".585" data-b=".90">¡Bienvenida al equipo!</div>
 </div>
 <main>
 <section id="inicio"><div class="fija"><div class="copia"><h1>Su crecimiento, nuestra logística.</h1><p>Usted se dedica a crecer. Nosotros llevamos el pedido.</p><div class="guia"><span>¿Qué enviamos hoy?</span><button class="enlace" data-ficha="sectores">Conozca Domifaster</button></div><div class="elige" role="group" aria-label="Qué enviamos hoy"><button id="e0">Hamburguesa</button><button id="e1">Medicamentos</button><button id="e2">Mercado</button><button id="e3">Paquete</button></div></div></div></section>
@@ -587,6 +602,7 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
 <section id="equipo" class="n"><div class="fija"><div class="copia"><h2>Crezca con una empresa formal</h2><p>¿Tiene moto y ganas de crecer? Súmese a nuestro equipo.</p><div class="acc"><button class="btn" data-ficha="trabaja">Quiero postularme</button></div></div></div></section>
 <section id="proxima" class="n"><div class="fija"><div class="copia"><h2>¿Llevamos la próxima?</h2><p>Cuéntenos de su negocio y le armamos una propuesta.</p><div class="acc"><button class="btn" data-ficha="cotizar">Cotizar ahora</button><button class="enlace" data-ficha="contacto">Hablar con nosotros</button></div></div></div></section>
 </main>
+<button id="sonido" type="button" aria-pressed="false" aria-label="Activar el sonido"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="si" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="no" d="m16 9.5 5 5m0-5-5 5"/></svg><span>Sonido</span></button>
 <button id="ver-mov" type="button">Ver con movimiento</button>
 <div id="riel" role="navigation" aria-label="Paradas del recorrido"><div class="puntos"><hr><hr id="avance"><button data-ir="0" aria-label="Toma del pedido"></button><button data-ir="1" aria-label="La ruta en el celular"></button><button data-ir="2" aria-label="Cobertura"></button><button data-ir="3" aria-label="Hora pico"></button><button data-ir="4" aria-label="Montañas"></button><button data-ir="5" aria-label="Llanta chuzada"></button><button data-ir="6" aria-label="Portería"></button><button data-ir="7" aria-label="Paso a paso"></button><button data-ir="8" aria-label="Entrega"></button><button data-ir="9" aria-label="Cuentas y tarifas"></button><button data-ir="10" aria-label="El equipo"></button><button data-ir="11" aria-label="La próxima entrega"></button><span id="parada" aria-hidden="true"></span></div><a id="riel-wa" href="https://wa.me/573001153309" aria-label="Escribir a Domifaster por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a></div>
 </div>
@@ -1112,6 +1128,6 @@ const cargarPanel = () => {};
   addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 }
 </script>
-<script src="viaje/motor.js"></script><script src="viaje/mapa.js"></script><script src="viaje/mundo.js"></script><script src="viaje/personas.js"></script><script src="viaje/escena.js"></script><script src="viaje/sets.js"></script><script src="viaje/viaje.js"></script>
+<script src="viaje/motor.js?v=20270101"></script><script src="viaje/mapa.js?v=20270101"></script><script src="viaje/mundo.js?v=20270101"></script><script src="viaje/escena.js?v=20270101"></script><script src="viaje/personas.js?v=20270101"></script><script src="viaje/sets.js?v=20270101"></script><script src="viaje/viaje.js?v=20270101"></script>
 </body>
 </html>
