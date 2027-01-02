@@ -515,6 +515,122 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
 #nota-wa:popover-open{margin:0;inset:auto auto 22px 50%}
 @media(max-height:760px) and (max-aspect-ratio:1/1){#viaje .abre[data-i="9"]{display:none}}
 @media(min-height:800px) and (max-width:799px){#viaje #inicio .fija::before{height:calc(var(--fin,45vh) + 96px);background:linear-gradient(rgb(233,246,250) calc(100% - 60px),rgba(233,246,250,0))}#viaje #tarifas .fija::before{height:calc(var(--fin,45vh) + 102px);background:linear-gradient(rgb(3,38,68) calc(100% - 36px),rgba(3,38,68,0))}}
+/* ---------- diseño de las fichas (2 ene 2027) ---------- */
+:root{--marca:light-dark(#022746,#cde8f1);--via:repeating-linear-gradient(90deg,#cde8f1 0 22px,transparent 22px 40px)}
+/* la barra de cada ficha es una vía: petróleo con la línea de hielo del logo */
+.asa{position:relative;padding:8px 10px 18px var(--pad)}
+.asa::before,.asa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--pet)}
+.asa::after{bottom:4px;height:2px;background:var(--via)}
+.asa b{font-size:18px;font-weight:800;letter-spacing:-.005em}
+.asa .cerrar{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;background:transparent;color:var(--pet);transition:background .15s,color .15s}
+.asa .cerrar svg{width:18px;height:18px}
+.asa .cerrar:hover{background:var(--pet);color:#fff}
+.rueda{scrollbar-color:#7fb0c6 transparent}
+.rueda h2{letter-spacing:-.015em;line-height:1.12}
+.rueda .cab{max-width:660px}.rueda .cab p{margin-top:12px;font-size:17px;line-height:1.55}
+/* quiénes somos */
+.rueda .hero{background:var(--pet)}
+.hero .lead{margin-top:10px;font-weight:600;color:var(--hielo)}
+.rueda .hero .sub{margin-top:14px;font-size:18px;line-height:1.55}
+.ventajas.resumen{gap:0}.ventajas.resumen li{padding:13px 0;border-top:1px solid rgba(205,232,241,.24);line-height:1.5}
+.ventajas.resumen li:first-child{border-top:0;padding-top:4px}
+.rueda .hero .wrap{align-items:start}
+.cifras{padding-block:26px}.cifras .wrap{gap:0}
+.cifras .wrap>div{padding-inline:24px;border-left:1px solid rgba(2,39,70,.22)}
+.cifras .wrap>div:first-child{padding-left:0;border-left:0}.cifras .wrap{padding-inline:var(--pad)}
+.cifras b{font-size:20px;line-height:1.2;margin-bottom:5px}.cifras span{font-size:15px;max-width:30ch}
+@media(max-width:640px){.cifras .wrap>div{padding:13px 0;border-left:0;border-top:1px solid rgba(2,39,70,.18)}.cifras .wrap>div:first-child{border-top:0;padding-top:0}.cifras .wrap>div:last-child{padding-bottom:0}.cifras b{font-size:19px;margin-bottom:3px}}
+/* sectores y servicio: renglones con su ícono, sin cajas */
+.sect{gap:0 clamp(24px,4vw,48px)}
+.sec{background:none;border:0;border-top:1px solid var(--linea);border-radius:0;padding:20px 0;flex-direction:row;align-items:flex-start;gap:16px}
+.sec .ico,.lista .ico,.beneficios .ico{width:30px;height:30px;margin:0;border-radius:0;background:none;flex:none}
+.sec .ico svg,.lista .ico svg,.beneficios .ico svg{width:28px;height:28px;color:var(--marca)}
+.sec h3{font-size:18px;line-height:1.3}.sec p{display:block;margin-top:3px}
+.lado .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:start}
+.lado .cab{margin:0}
+.lista .tarj{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 18px;background:none;border:0;border-top:1px solid var(--linea);border-radius:0;box-shadow:none;padding:17px 0}
+.lista .tarj:first-child{border-top:0;padding-top:4px}
+.lista .tarj .ico{grid-row:span 2}.lista .tarj p{margin-top:0}
+.lista h3{line-height:1.35}
+@media(max-width:860px){.lado .wrap{grid-template-columns:minmax(0,1fr)}.lista .tarj:first-child{border-top:1px solid var(--linea);padding-top:17px}}
+@media(max-width:760px){.sect{grid-template-columns:minmax(0,1fr)}.sec{padding:15px 0}}
+/* modalidades: se comparan renglón por renglón */
+.compara{width:100%;border-collapse:collapse;table-layout:fixed}
+.compara thead td{width:128px}
+.compara th{text-align:left;vertical-align:top;font:700 20px/1.25 Montserrat,sans-serif}
+.compara thead th{padding:18px 22px}.compara thead small{display:block;margin-top:4px;font:500 15px Inter,sans-serif;color:var(--suave)}
+.compara tbody th{font:600 15px/1.55 Inter,sans-serif;color:var(--suave);padding:18px 12px 18px 0;border-top:1px solid var(--linea)}
+.compara tbody td{vertical-align:top;padding:18px 22px;border-top:1px solid var(--linea);font-size:16px;line-height:1.55}
+.compara :is(th,td):nth-child(3){background:light-dark(#e6f4f9,#0b3c66)}
+.compara thead th:nth-child(3){border-radius:16px 16px 0 0}.compara tbody tr:last-child td:nth-child(3){border-radius:0 0 16px 16px}
+.compara tbody td:nth-child(3){border-top-color:light-dark(#c4e0eb,#1f567f)}
+@media(max-width:700px){.compara,.compara tbody,.compara tr,.compara tbody :is(th,td){display:block}.compara thead{display:none}.compara tbody th{font:700 19px/1.3 Montserrat,sans-serif;color:var(--ink);padding:20px 0 8px;border-top:1px solid var(--linea)}.compara tbody tr:first-child th{border-top:0;padding-top:0}.compara tbody td{border:0;padding:12px 16px;border-radius:12px}.compara tbody td::before{content:attr(data-m);display:block;font-weight:600;margin-bottom:2px}.compara tbody td:nth-child(2){padding-inline:16px}.compara tbody td:nth-child(3),.compara tbody tr:last-child td:nth-child(3){border-radius:12px;margin-bottom:16px}}
+/* antes y después: un solo panel partido en dos */
+.vs{gap:0;border-radius:22px;overflow:hidden;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.vs .tarj{border:0;border-radius:0;box-shadow:none}.vs .mal{background:light-dark(#dfeaf0,#062b4a)}
+.vs h3{font-size:22px;margin-bottom:16px}.vs ul{gap:0}
+.vs li{padding:13px 0;border-top:1px solid light-dark(rgba(2,39,70,.14),rgba(205,232,241,.18))}.vs .bien li{border-color:rgba(205,232,241,.24)}
+.vs .bien li{color:#fff}.vs .mal li{color:light-dark(#40596b,#a9c6d4)}
+@media(max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}}
+/* las cuatro fases van sobre la vía */
+.via{gap:0;padding-top:0}
+.via::before{content:"";position:absolute;left:0;right:0;top:14px;height:28px;border-radius:14px;background:var(--pet)}
+.via::after{content:"";position:absolute;left:72px;right:18px;top:27px;height:2px;background:var(--via)}
+.via .paso{padding-right:clamp(16px,2.4vw,30px)}.via .paso::before{display:none}
+.via .num,:root:not([data-theme=light]) .via .num{background:#fff;color:#022746;border:5px solid #3fb6e0;box-shadow:0 0 0 6px var(--pet);width:52px;height:52px;margin:2px 0 0 6px;font-size:21px}
+.via .paso small{margin:26px 0 4px;font-size:15px}.via h3{font-size:20px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .via::before{background:#0b3c66}}
+@media(max-width:860px){.via .paso{padding:0 0 30px;gap:0 22px}.via .paso:last-child{padding-bottom:0}.via .num{margin:4px 0 0 2px}.via .paso small{margin-top:6px}.via::before{left:14px;right:auto;top:6px;bottom:0;width:28px;height:auto}.via::after{left:27px;right:auto;top:72px;bottom:10px;width:2px;height:auto;background:repeating-linear-gradient(180deg,#cde8f1 0 22px,transparent 22px 40px)}}
+/* express */
+.noche{background:var(--pet);color:#fff}
+.urge{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 48px;align-items:end}
+.urge p{margin-top:12px;font-size:18px;color:#e3f1f7;max-width:34em}
+.urge .vale{margin:0;font-size:17px;color:var(--hielo);text-align:right}.urge .vale b{display:block;font:800 clamp(40px,6vw,60px)/1 Montserrat,sans-serif;letter-spacing:-.02em;color:#fff;margin-top:4px}
+.urge .btn{justify-self:start;grid-column:1/-1;box-shadow:none}
+@media(max-width:700px){.urge{grid-template-columns:minmax(0,1fr)}.urge .vale{text-align:left}.urge .btn{justify-self:stretch}}
+/* tecnología */
+.rueda .beneficios{gap:0}.rueda .beneficios li{grid-template-columns:30px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--linea)}
+/* formularios por grupos */
+.grupo{border:0;margin:0;padding:0;grid-column:1/-1}
+.grupo legend{padding:0;margin-bottom:14px;font:700 18px/1.3 Montserrat,sans-serif}
+.grupo+.grupo{margin-top:10px;padding-top:24px;border-top:1px solid var(--linea)}
+.grupo+.grupo legend{float:left;width:100%}.grupo+.grupo legend+*{clear:both}
+.rueda .fcard{border-radius:20px;border:1px solid var(--linea);box-shadow:none}
+.campo>label,.campo>span{line-height:1.4}
+.campo input:not([type=checkbox]):not([type=radio]),.campo select,.campo textarea{border-color:light-dark(#a9c4d1,#2c5f86);border-radius:10px}
+.campo{align-content:start}
+.opciones label{border-color:light-dark(#a9c4d1,#2c5f86);border-radius:10px}
+.opciones label:has(input:checked){border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+.rueda .resultado{background:var(--pet);border-radius:20px;box-shadow:none;font-variant-numeric:tabular-nums}
+.resultado .eti{font-size:16px;color:#e3f1f7}
+.resultado .grande{font-size:clamp(34px,8.4vw,50px);letter-spacing:-.02em}
+.pares{gap:0;border-block:1px solid rgba(205,232,241,.25)}.par{background:none;border:0;border-radius:0;padding:14px 14px 14px 0}.par+.par{border-left:1px solid rgba(205,232,241,.25);padding-left:16px}
+.par span{font-size:14px}
+/* trabaje con nosotros */
+.rueda .trabaja{background:var(--pet)}
+.rueda .trabaja .fcard{border:0}
+.req{display:grid;gap:0;margin-bottom:26px}
+.req li{background:none;border:0;border-top:1px solid rgba(205,232,241,.24);border-radius:0;padding:11px 0 11px 30px;font-size:16px;position:relative}
+.req li::before{content:"";position:absolute;left:2px;top:17px;width:14px;height:7px;border:solid #3fb6e0;border-width:0 0 2.6px 2.6px;transform:rotate(-45deg)}
+/* contacto */
+.canales{gap:0}
+.canal{grid-template-columns:30px minmax(0,1fr);gap:18px;background:none;border:0;border-top:1px solid var(--linea);border-radius:0;box-shadow:none;padding:16px 0}
+.canal .ico{width:30px;height:30px;background:none}.canal .ico svg{width:28px;height:28px;color:var(--marca)}
+a.canal b{font-size:clamp(25px,6.4vw,32px);font-weight:800;letter-spacing:-.01em}a.canal:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.politica details{border:0;border-top:1px solid var(--linea);border-radius:0;background:none;padding:4px 0;margin:0}
+/* portada en computador: la pregunta con sus cuatro respuestas en fila, y el enlace aparte */
+@media(min-width:1000px) and (min-aspect-ratio:1/1) and (min-height:481px){
+#viaje #inicio .copia{display:grid}
+#viaje #inicio .guia{display:contents}#viaje #inicio .guia span{order:1;margin-top:26px;font-size:16px;font-weight:600}
+#viaje #inicio .elige{order:2;margin-top:10px;max-width:none;grid-template-columns:repeat(4,max-content)}#viaje #inicio .elige button{padding-inline:18px;border-radius:99px}
+#viaje #inicio .guia .enlace{order:3;justify-self:start;margin-top:14px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.asa .cerrar{transition:none}}
+.rueda .trabaja .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+@media(min-width:861px){.rueda .trabaja .wrap>div{position:sticky;top:44px}}
+@media(max-width:860px){.rueda .trabaja .wrap{grid-template-columns:minmax(0,1fr)}}
+.asa b{min-width:0}.asa .cerrar{flex:none}
+@media(max-width:480px){.asa{gap:16px}.asa b{font-size:17px}.asa .cerrar{width:44px;padding:0;gap:0;justify-content:center;font-size:0;border:1.5px solid rgba(2,39,70,.35)}.asa .cerrar svg{width:20px;height:20px}}
+@media(max-width:340px){.asa b{font-size:16px}.asa{gap:10px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,q=c;while(q=q.previousElementSibling)i+=q.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -606,11 +722,10 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
 <button id="ver-mov" type="button">Ver con movimiento</button>
 <div id="riel" role="navigation" aria-label="Paradas del recorrido"><div class="puntos"><hr><hr id="avance"><button data-ir="0" aria-label="Toma del pedido"></button><button data-ir="1" aria-label="La ruta en el celular"></button><button data-ir="2" aria-label="Cobertura"></button><button data-ir="3" aria-label="Hora pico"></button><button data-ir="4" aria-label="Montañas"></button><button data-ir="5" aria-label="Llanta chuzada"></button><button data-ir="6" aria-label="Portería"></button><button data-ir="7" aria-label="Paso a paso"></button><button data-ir="8" aria-label="Entrega"></button><button data-ir="9" aria-label="Cuentas y tarifas"></button><button data-ir="10" aria-label="El equipo"></button><button data-ir="11" aria-label="La próxima entrega"></button><span id="parada" aria-hidden="true"></span></div><a id="riel-wa" href="https://wa.me/573001153309" aria-label="Escribir a Domifaster por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a></div>
 </div>
-<dialog class="ficha" id="f-sectores" aria-label="Conozca Domifaster"><div class="asa"><b>Conozca Domifaster</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
-<section class="hero"><div class="wrap"><div><span class="eti">Mensajería profesional en Medellín</span><h2>Quiénes somos</h2><p class="sub">Organizamos toda su operación de domicilios con un servicio profesional, para que usted delegue la logística y se dedique a hacer crecer su empresa.</p></div><ul class="ventajas resumen">
+<dialog class="ficha" id="f-sectores" aria-label="Conozca Domifaster"><div class="asa"><b>Conozca Domifaster</b><button type="button" class="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div><div class="rueda">
+<section class="hero"><div class="wrap"><div><h2>Quiénes somos</h2><p class="lead">Mensajería profesional en Medellín</p><p class="sub">Organizamos toda su operación de domicilios con un servicio profesional, para que usted delegue la logística y se dedique a hacer crecer su empresa.</p></div><ul class="ventajas resumen">
         <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Entregas inteligentes:</b> seguimiento y trazabilidad de cada pedido.</span></li>
         <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Estrategia logística personalizada</b> según los requerimientos de su negocio.</span></li>
-        <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Cobertura total</b> en Medellín, área metropolitana y Oriente Antioqueño.</span></li>
         <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Tecnología propia:</b> tenga el control de su operación.</span></li>
       </ul></div></section>
 <div class="cifras" aria-label="Domifaster en cifras">
@@ -623,8 +738,8 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
 <section id="sectores">
   <div class="wrap">
     <div class="cab">
-      <span class="eti">A quién atendemos</span>
-      <h2>Entendemos el valor de cada entrega.</h2>
+      <h2>A quién atendemos</h2>
+      <p>Entendemos el valor de cada entrega.</p>
     </div>
     <div class="sect">
       <div class="sec"><div class="ico"><svg aria-hidden="true"><use href="#i-plato"/></svg></div><div><h3>Restaurantes</h3><p>Turnos que siguen sus horas pico.</p></div></div>
@@ -637,12 +752,11 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
   </div>
 </section>
 </div></dialog>
-<dialog class="ficha" id="f-tecnologia" aria-label="Tecnología"><div class="asa"><b>Tecnología</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<dialog class="ficha" id="f-tecnologia" aria-label="Tecnología"><div class="asa"><b>Tecnología</b><button type="button" class="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div><div class="rueda">
 <section class="app" id="tecnologia">
   <div class="wrap">
     <div>
       <div class="cab" style="margin-bottom:0">
-        <span class="eti">Tecnología Domifaster</span>
         <h2>Su operación, en la palma de la mano</h2>
         <p>Con nuestra plataforma usted sigue su operación en tiempo real, desde el celular.</p>
       </div>
@@ -694,43 +808,21 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
   </div>
 </section>
 </div></dialog>
-<dialog class="ficha" id="f-modalidades" aria-label="Modalidades de servicio"><div class="asa"><b>Modalidades de servicio</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<dialog class="ficha" id="f-modalidades" aria-label="Modalidades de servicio"><div class="asa"><b>Modalidades de servicio</b><button type="button" class="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div><div class="rueda">
 <section id="modalidades">
   <div class="wrap">
-    <div class="cab centro">
-      <span class="eti">Modalidades de servicio</span>
+    <div class="cab">
       <h2>Escuchamos a su negocio y diseñamos su operación</h2>
       <p>La tarifa se define sobre su operación real: por hora, por turno, por entrega, por flete o mixta.</p>
     </div>
-    <div class="modos">
-      <div class="tarj modo">
-        <span class="chip">Flexible</span>
-        <h3>Operación en crecimiento</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Perfil:</b> volumen variable, canal de domicilios en crecimiento.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Esquema:</b> turnos de 6 u 8 horas en sus franjas de más movimiento, ajustables cada semana.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Ideal para:</b> restaurantes, panaderías, farmacias, minimercados, comercio local y tiendas en línea que están empezando a crecer.</span></li>
-        </ul>
-      </div>
-      <div class="tarj modo dest">
-        <span class="chip">Dedicada</span>
-        <h3>Operación corporativa</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Perfil:</b> volumen sostenido y varios puntos o sedes.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Esquema:</b> equipo dedicado con turnos fijos, cobertura garantizada y coordinadores y supervisores que respaldan toda su operación.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span><b>Ideal para:</b> cadenas y restaurantes corporativos con servicios fijos, comercio electrónico, distribuidores y empresas de mensajería que se apoyan en nosotros.</span></li>
-        </ul>
-      </div>
-    </div>
-    
+    <table class="compara"><thead><tr><td></td><th scope="col">Operación en crecimiento<small>Flexible</small></th><th scope="col">Operación corporativa<small>Dedicada</small></th></tr></thead><tbody><tr><th scope="row">Perfil</th><td data-m="Operación en crecimiento">Volumen variable, canal de domicilios en crecimiento.</td><td data-m="Operación corporativa">Volumen sostenido y varios puntos o sedes.</td></tr><tr><th scope="row">Esquema</th><td data-m="Operación en crecimiento">Turnos de 6 u 8 horas en sus franjas de más movimiento, ajustables cada semana.</td><td data-m="Operación corporativa">Equipo dedicado con turnos fijos, cobertura garantizada y coordinadores y supervisores que respaldan toda su operación.</td></tr><tr><th scope="row">Ideal para</th><td data-m="Operación en crecimiento">Restaurantes, panaderías, farmacias, minimercados, comercio local y tiendas en línea que están empezando a crecer.</td><td data-m="Operación corporativa">Cadenas y restaurantes corporativos con servicios fijos, comercio electrónico, distribuidores y empresas de mensajería que se apoyan en nosotros.</td></tr></tbody></table>
   </div>
 </section>
 </div></dialog>
-<dialog class="ficha" id="f-cambio" aria-label="Lo que cambia al delegar"><div class="asa"><b>Lo que cambia al delegar</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<dialog class="ficha" id="f-cambio" aria-label="Lo que cambia al delegar"><div class="asa"><b>Lo que cambia al delegar</b><button type="button" class="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div><div class="rueda">
 <section class="alt" aria-labelledby="t-cambio">
   <div class="wrap">
-    <div class="cab centro">
-      <span class="eti">Lo que cambia al delegar</span>
+    <div class="cab">
       <h2 id="t-cambio">Su tiempo vuelve a su negocio</h2>
     </div>
     <div class="vs">
@@ -756,15 +848,14 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
   </div>
 </section>
 </div></dialog>
-<dialog class="ficha" id="f-servicio" aria-label="Lo que asumimos por usted"><div class="asa"><b>Lo que asumimos por usted</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
-<section id="servicio">
+<dialog class="ficha" id="f-servicio" aria-label="Lo que asumimos por usted"><div class="asa"><b>Lo que asumimos por usted</b><button type="button" class="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div><div class="rueda">
+<section id="servicio" class="lado">
   <div class="wrap">
     <div class="cab">
-      <span class="eti">Lo que asumimos por usted</span>
       <h2>Le entregamos una operación lista y funcionando, no solo mensajeros</h2>
       <p>No somos una plataforma de repartidores: somos su operador logístico de última milla y respondemos por cada entrega.</p>
     </div>
-    <div class="rejilla">
+    <div class="lista">
       <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-gente"/></svg></div><h3>Mensajeros preparados</h3><p>Vinculados, capacitados y con experiencia, seleccionados por nosotros.</p></div>
       <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-coord"/></svg></div><h3>Coordinador asignado</h3><p>Un solo punto de contacto, con línea directa a su equipo.</p></div>
       <div class="tarj"><div class="ico"><svg aria-hidden="true"><use href="#i-cambio"/></svg></div><h3>Reemplazos al instante</h3><p>Si alguien falta, cubrimos el turno sin frenar su operación.</p></div>
@@ -775,15 +866,14 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
   </div>
 </section>
 </div></dialog>
-<dialog class="ficha" id="f-como-funciona" aria-label="Cómo funciona"><div class="asa"><b>Cómo funciona</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<dialog class="ficha" id="f-como-funciona" aria-label="Cómo funciona"><div class="asa"><b>Cómo funciona</b><button type="button" class="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div><div class="rueda">
 <section class="alt" id="como-funciona">
   <div class="wrap">
     <div class="cab">
-      <span class="eti">Cómo funciona</span>
       <h2>Una operación a su medida, construida con datos reales</h2>
       <p>Avanzamos por fases y cada decisión se toma con los resultados de su propia operación.</p>
     </div>
-    <ol class="pasos">
+    <ol class="pasos via">
       <li class="paso"><span class="num">1</span><small>Primera semana</small><h3>Diagnóstico</h3><p>Acompañamos su operación actual para conocer volúmenes, horarios pico, zonas y puntos críticos.</p></li>
       <li class="paso"><span class="num">2</span><small>2 a 4 semanas</small><h3>Prueba operativa</h3><p>Operamos con turnos definidos, medimos entregas y tiempos de servicio, y hacemos los ajustes necesarios.</p></li>
       <li class="paso"><span class="num">3</span><small>Continua</small><h3>Operación regular</h3><p>Indicadores acordados, reportes periódicos y un coordinador que es su mano derecha en la operación.</p></li>
@@ -792,27 +882,26 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
   </div>
 </section>
 </div></dialog>
-<dialog class="ficha" id="f-express" aria-label="Servicio express"><div class="asa"><b>Servicio express</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
-<section><div class="wrap"><div class="express"><div class="ico"><svg aria-hidden="true"><use href="#i-rayo"/></svg></div><div><h3>Servicio express</h3><p>¿Un envío urgente? Lo recogemos y lo entregamos en cualquier punto de Medellín y el Área Metropolitana, <b>desde $30.000</b>.</p></div><a class="btn btn-h" href="https://wa.me/573001153309?text=Hola%20Domifaster%2C%20necesito%20un%20servicio%20express.%0ARecoger%20en%3A%20%0AEntregar%20en%3A%20%0AQu%C3%A9%20se%20env%C3%ADa%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir un express</a></div></div></section>
+<dialog class="ficha" id="f-express" aria-label="Servicio express"><div class="asa"><b>Servicio express</b><button type="button" class="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div><div class="rueda">
+<section class="noche"><div class="wrap"><div class="urge"><div><h2>¿Un envío urgente?</h2><p>Lo recogemos y lo entregamos en cualquier punto de Medellín y el Área Metropolitana.</p></div><p class="vale">desde <b>$30.000</b></p><a class="btn btn-h" href="https://wa.me/573001153309?text=Hola%20Domifaster%2C%20necesito%20un%20servicio%20express.%0ARecoger%20en%3A%20%0AEntregar%20en%3A%20%0AQu%C3%A9%20se%20env%C3%ADa%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir un express</a></div></div></section>
 </div></dialog>
-<dialog class="ficha" id="f-cotizar" aria-label="Cotizador"><div class="asa"><b>Cotizador</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<dialog class="ficha" id="f-cotizar" aria-label="Cotizador"><div class="asa"><b>Cotizador</b><button type="button" class="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div><div class="rueda">
 <div id="tira"><span>Su cotización, desde</span><b id="tira-v"></b><span id="tira-s"></span></div><section class="cotiza" id="cotizar">
   <div class="wrap">
     <div class="cab">
-      <span class="eti">Cotizador</span>
       <h2>Calcule cuánto le costaría su operación</h2>
       <p>Cuéntenos cómo funciona su negocio y vea un valor aproximado al instante. En el diagnóstico lo ajustamos a su operación real.</p>
     </div>
     <form class="fcard" id="f-cotiza" novalidate>
       <div class="campos">
-        <div class="campo"><label for="c-negocio">Nombre del negocio</label><input id="c-negocio" name="negocio" autocomplete="organization" required></div>
+        <fieldset class="grupo"><legend>Su negocio</legend><div class="campos"><div class="campo"><label for="c-negocio">Nombre del negocio</label><input id="c-negocio" name="negocio" autocomplete="organization" required></div>
         <div class="campo"><label for="c-tipo">Tipo de negocio</label>
           <select id="c-tipo" name="tipo"><option>Restaurante o comidas rápidas</option><option>Farmacia o droguería</option><option>Minimercado o tienda</option><option>Distribuidora o comercio</option><option>Empresa con envíos de documentos o paquetes</option><option>Comercio electrónico</option><option>Empresa de mensajería</option><option>Otro</option></select></div>
         <div class="campo"><label for="c-zona">Zona principal de entregas</label>
           <select id="c-zona" name="zona"><option>Medellín</option><option>Bello</option><option>Itagüí</option><option>Envigado</option><option>Sabaneta</option><option>La Estrella</option><option>Caldas</option><option>Copacabana</option><option>Girardota</option><option>Varios municipios</option></select></div>
         <div class="campo"><label for="c-horario">Horario de mayor movimiento</label>
           <select id="c-horario" name="horario"><option>Mañana</option><option>Mediodía</option><option>Tarde</option><option>Noche</option><option>Todo el día</option></select></div>
-        <div class="campo ancho"><span id="c-modo-t">¿Cómo prefiere el servicio?</span>
+        </div></fieldset><fieldset class="grupo"><legend>El servicio que necesita</legend><div class="campos"><div class="campo ancho"><span id="c-modo-t">¿Cómo prefiere el servicio?</span>
           <div class="opciones" role="radiogroup" aria-labelledby="c-modo-t">
             <label><input type="radio" name="modo" id="c-modo-turno" value="turno" checked>Mensajeros por turno</label>
             <label><input type="radio" name="modo" id="c-modo-horas" value="horas">Por hora</label>
@@ -827,8 +916,9 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
         <div class="campo bloque-entregas oculto"><label for="c-entregas">Entregas por día</label><input id="c-entregas" type="number" inputmode="numeric" min="1" max="2000" value="30"></div>
         <div class="campo"><label for="c-dias">Días por semana</label><input id="c-dias" type="number" inputmode="numeric" min="1" max="7" value="6"></div>
         <div class="campo"><label for="c-express">Envíos express al mes (opcional)</label><input id="c-express" type="number" inputmode="numeric" min="0" max="2000" value="0"></div>
-        <div class="campo"><label for="c-contacto">Su nombre</label><input id="c-contacto" name="contacto" autocomplete="name" required></div>
+        </div></fieldset><fieldset class="grupo"><legend>A quién le respondemos</legend><div class="campos"><div class="campo"><label for="c-contacto">Su nombre</label><input id="c-contacto" name="contacto" autocomplete="name" required></div>
         <div class="campo"><label for="c-cel">Celular o WhatsApp</label><input id="c-cel" name="cel" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        </div></fieldset>
         <p class="aviso">Domifaster S.A.S. (NIT 901.620.688-5) usará estos datos solo para responder su cotización y contactarle sobre el servicio. Usted puede conocer, actualizar, corregir o pedir que borremos sus datos escribiendo a domifaster.27@gmail.com. Lea nuestra <a href="#datos">política de tratamiento de datos</a>.</p>
         <label class="autoriza"><input type="checkbox" id="c-auth" required><span>Autorizo a Domifaster S.A.S. a tratar mis datos personales para este fin, según la Ley 1581 de 2012.</span></label>
         <div class="acciones">
@@ -852,12 +942,11 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
   </div>
 </section>
 </div></dialog>
-<dialog class="ficha" id="f-trabaja" aria-label="Trabaje con nosotros"><div class="asa"><b>Trabaje con nosotros</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<dialog class="ficha" id="f-trabaja" aria-label="Trabaje con nosotros"><div class="asa"><b>Trabaje con nosotros</b><button type="button" class="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div><div class="rueda">
 <section class="trabaja" id="trabaja">
   <div class="wrap">
     <div>
       <div class="cab">
-        <span class="eti">Trabaje con nosotros</span>
         <h2>Crezca con una empresa formal</h2>
         <p>Súmese a nuestro equipo de mensajeros y líderes de grupo: vinculación con Domifaster, capacitación y turnos estables para quien es puntual y quiere crecer.</p>
       </div>
@@ -870,25 +959,26 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
       <h3>Formulario de postulación</h3>
       <p class="ayuda">Le toma unos dos minutos. Solo pedimos lo necesario para conocerle.</p>
       <div class="campos">
-        <div class="campo ancho"><label for="m-nombre">Nombre completo</label><input id="m-nombre" autocomplete="name" required></div>
+        <fieldset class="grupo"><legend>Sobre usted</legend><div class="campos"><div class="campo ancho"><label for="m-nombre">Nombre completo</label><input id="m-nombre" autocomplete="name" required></div>
         <div class="campo"><label for="m-cel">Celular o WhatsApp</label><input id="m-cel" type="tel" inputmode="tel" autocomplete="tel" required></div>
         <div class="campo"><label for="m-municipio">Municipio donde vive</label>
           <select id="m-municipio"><option>Medellín</option><option>Bello</option><option>Itagüí</option><option>Envigado</option><option>Sabaneta</option><option>La Estrella</option><option>Caldas</option><option>Copacabana</option><option>Girardota</option><option>Otro</option></select></div>
         <div class="campo ancho"><label for="m-barrio">Barrio</label><input id="m-barrio" required></div>
-        <div class="campo ancho"><span id="m-moto-t">¿Tiene moto propia?</span>
+        </div></fieldset><fieldset class="grupo"><legend>Su moto y su tiempo</legend><div class="campos"><div class="campo ancho"><span id="m-moto-t">¿Tiene moto propia?</span>
           <div class="opciones" role="radiogroup" aria-labelledby="m-moto-t"><label><input type="radio" name="moto" id="m-moto-si" value="Sí">Sí</label><label><input type="radio" name="moto" id="m-moto-no" value="No">No</label></div></div>
         <div class="campo ancho"><span id="m-lic-t">¿Licencia de conducción, SOAT y técnico-mecánica al día?</span>
           <div class="opciones" role="radiogroup" aria-labelledby="m-lic-t"><label><input type="radio" name="papeles" id="m-pap-si" value="Sí">Sí</label><label><input type="radio" name="papeles" id="m-pap-no" value="No o en trámite">No o en trámite</label></div></div>
         <div class="campo ancho"><span id="m-dispo-t">Disponibilidad</span>
           <div class="opciones" role="group" aria-labelledby="m-dispo-t"><label><input type="checkbox" id="m-d-man" value="Mañana">Mañana</label><label><input type="checkbox" id="m-d-tar" value="Tarde">Tarde</label><label><input type="checkbox" id="m-d-noc" value="Noche">Noche</label><label><input type="checkbox" id="m-d-sem" value="Solo entre semana">Solo entre semana</label><label><input type="checkbox" id="m-d-fin" value="Fines de semana y festivos">Fines de semana y festivos</label><label><input type="checkbox" id="m-d-com" value="Disponibilidad completa">Disponibilidad completa</label></div></div>
-        <div class="campo ancho"><label for="m-exp">Experiencia como mensajero</label>
+        </div></fieldset><fieldset class="grupo"><legend>Su experiencia</legend><div class="campos"><div class="campo ancho"><label for="m-exp">Experiencia como mensajero</label>
           <select id="m-exp"><option>Sin experiencia</option><option>Menos de 1 año</option><option>De 1 a 3 años</option><option>Más de 3 años</option></select></div>
         <div class="campo ancho"><label for="m-sectores">¿En qué sectores o zonas ha trabajado como mensajero? (opcional)</label><input id="m-sectores" maxlength="120"></div>
-        <div class="campo ancho"><span id="m-edad-t">¿Es mayor de 18 años?</span>
+        </div></fieldset><fieldset class="grupo"><legend>Para poder vincularle</legend><div class="campos"><div class="campo ancho"><span id="m-edad-t">¿Es mayor de 18 años?</span>
           <div class="opciones" role="radiogroup" aria-labelledby="m-edad-t"><label><input type="radio" name="edad" value="Sí">Sí</label><label><input type="radio" name="edad" value="No">No</label></div></div>
         <div class="campo ancho"><span id="m-doc-t">¿Tiene documento vigente para trabajar en Colombia? (cédula, cédula de extranjería o PPT)</span>
           <div class="opciones" role="radiogroup" aria-labelledby="m-doc-t"><label><input type="radio" name="docu" value="Sí">Sí</label><label><input type="radio" name="docu" value="No o en trámite">No o en trámite</label></div></div>
         <div class="campo ancho"><label for="m-nota">¿Algo más que quiera contarnos? (opcional)</label><textarea id="m-nota" maxlength="500"></textarea></div>
+        </div></fieldset>
         <p class="aviso">Domifaster S.A.S. (NIT 901.620.688-5) usará estos datos solo para evaluar su postulación y contactarle sobre vacantes. Usted puede conocer, actualizar, corregir o pedir que borremos sus datos escribiendo a domifaster.27@gmail.com. Lea nuestra <a href="#datos">política de tratamiento de datos</a>.</p>
         <label class="autoriza"><input type="checkbox" id="m-auth" required><span>Autorizo a Domifaster S.A.S. a tratar mis datos personales para este fin, según la Ley 1581 de 2012.</span></label>
         <div class="acciones">
@@ -901,12 +991,11 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
   </div>
 </section>
 </div></dialog>
-<dialog class="ficha" id="f-contacto" aria-label="Hablemos"><div class="asa"><b>Hablemos</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<dialog class="ficha" id="f-contacto" aria-label="Hablemos"><div class="asa"><b>Hablemos</b><button type="button" class="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div><div class="rueda">
 <section class="contacto" id="contacto">
   <div class="wrap">
     <div>
       <div class="cab">
-        <span class="eti">Hablemos</span>
         <h2>Agende un diagnóstico de su operación</h2>
         <p>Con esa información le entregamos una propuesta con cobertura, turnos, personal y tarifa para su negocio.</p>
       </div>
@@ -920,10 +1009,10 @@ dialog.ficha::backdrop{background:rgba(1,21,38,.55)}
   </div>
 </section>
 </div></dialog>
-<dialog class="ficha" id="f-datos" aria-label="Política de datos"><div class="asa"><b>Política de datos</b><button type="button" class="cerrar">Cerrar</button></div><div class="rueda">
+<dialog class="ficha" id="f-datos" aria-label="Política de datos"><div class="asa"><b>Política de datos</b><button type="button" class="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div><div class="rueda">
 <section class="politica" id="datos" aria-labelledby="t-datos">
   <div class="wrap">
-    <div class="cab"><span class="eti">Legal</span><h2 id="t-datos">Política de tratamiento de datos personales</h2><p>Domifaster S.A.S. cumple la Ley 1581 de 2012 y el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015).</p></div>
+    <div class="cab"><h2 id="t-datos">Política de tratamiento de datos personales</h2><p>Domifaster S.A.S. cumple la Ley 1581 de 2012 y el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015).</p></div>
     <details><summary>Responsable del tratamiento</summary><p>Domifaster S.A.S., NIT 901.620.688-5, con domicilio en Medellín, Antioquia. Correo: domifaster.27@gmail.com. Celular y WhatsApp: 300 115 3309. Dirección física: Carrera 50 # 60-18, Medellín.</p></details>
     <details><summary>Para qué usamos sus datos</summary><ul><li>Clientes y posibles clientes: responder cotizaciones, agendar el diagnóstico, prestar el servicio, facturar y enviar información del servicio.</li><li>Aspirantes a mensajeros: evaluar su postulación, contactarle sobre vacantes y, si es seleccionado, adelantar su vinculación.</li><li>Mensajeros y personal: administrar la relación de servicio, los pagos semanales y la operación diaria.</li></ul><p>No vendemos ni cedemos sus datos. Solo los compartimos con quienes necesitamos para prestar el servicio o cuando la ley lo exige.</p></details>
     <details><summary>Sus derechos</summary><ul><li>Conocer, actualizar y corregir sus datos.</li><li>Pedir prueba de la autorización que nos dio.</li><li>Saber cómo hemos usado sus datos.</li><li>Revocar la autorización o pedir que borremos sus datos cuando no exista un deber legal o contractual de conservarlos.</li><li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li><li>Acceder gratis a sus datos.</li></ul></details>
